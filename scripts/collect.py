@@ -1,36 +1,27 @@
 #!/usr/bin/env python3
 """
-Election Quiz UK — Automated Snap Election Watch Collector
+Election Quiz UK — Automated Snap Election Watch Collector (v1.1)
 Fetches free, keyless public feeds every 4 hours with strict fail-safe carry-forward:
-  1. Polymarket Gamma API + Kalshi Public API (KXSNAPUK & KXUKGEYEAR)
+  1. Polymarket Gamma /public-search API + Kalshi Public API (KXSNAPUK & KXUKGEYEAR)
   2. Wikimedia Commons UK Polling .tab (auto-fallback: ElectaMeter API)
-  3. GDELT DOC 2.0 API (whitelisted UK national outlets, single 30d call)
+  3. GDELT DOC 2.0 API (auto-fallback: Google News UK RSS)
   4. UK Parliament What's On API + GOV.UK Bank Holidays (25 working-day cutoffs)
 """
 
 import datetime
+import email.utils
 import json
 import os
 import re
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 
 USER_AGENT = "ElectionQuizUKBot/1.0 (https://electionquiz.co.uk; info@electionquiz.co.uk)"
 DATA_DIR = "data"
 LATEST_PATH = os.path.join(DATA_DIR, "latest.json")
 HISTORY_PATH = os.path.join(DATA_DIR, "history.json")
 STATUTORY_LIMIT = datetime.date(2029, 8, 15)
-
-UK_NEWS_DOMAINS = [
-    "bbc.co.uk",
-    "theguardian.com",
-    "telegraph.co.uk",
-    "dailymail.co.uk",
-    "sky.com",
-    "ft.com",
-    "thetimes.com",
-    "politicshome.com",
-]
 
 
 def utc_now():
@@ -41,22 +32,27 @@ def iso_utc(dt=None):
     return (dt or utc_now()).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def fetch_json(url, timeout=25, require_json_ct=False):
+def fetch_text(url, timeout=20, accept="*/*"):
     req = urllib.request.Request(
         url,
         headers={
             "User-Agent": USER_AGENT,
-            "Accept": "application/json",
+            "Accept": accept,
         },
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         ct = (resp.headers.get("Content-Type") or "").lower()
-        raw = resp.read().decode("utf-8", errors="replace").strip()
-        if require_json_ct and "json" not in ct:
-            raise ValueError(f"Non-JSON Content-Type: {ct}")
-        if not raw or raw.startswith("<"):
-            raise ValueError("Empty or HTML response body")
-        return json.loads(raw)
+        body = resp.read().decode("utf-8", errors="replace").strip()
+        return body, ct
+
+
+def fetch_json(url, timeout=20, require_json_ct=False):
+    raw, ct = fetch_text(url, timeout=timeout, accept="application/json")
+    if require_json_ct and "json" not in ct:
+        raise ValueError(f"Non-JSON Content-Type: {ct}")
+    if not raw or raw.startswith("<"):
+        raise ValueError("Empty or HTML response body")
+    return json.loads(raw)
 
 
 def load_json_file(path, default):
@@ -91,51 +87,64 @@ def safe_float(val):
 
 
 # ---------------------------------------------------------------------------
-# PILLAR 1: PREDICTION MARKETS (POLYMARKET + KALSHI)
+# PILLAR 1: PREDICTION MARKETS (POLYMARKET /public-search + KALSHI)
 # ---------------------------------------------------------------------------
 def fetch_polymarket_snap(today):
-    urls = [
-        "https://gamma-api.polymarket.com/events?active=true&closed=false&limit=100&order=volume&ascending=false",
-        "https://gamma-api.polymarket.com/events?active=true&closed=false&limit=100&order=volume24hr&ascending=false",
+    queries = [
+        "UK election called",
+        "UK general election",
+        "UK snap election",
     ]
     seen_ids = set()
     events = []
-    for u in urls:
+
+    for q in queries:
+        url = (
+            "https://gamma-api.polymarket.com/public-search?"
+            + urllib.parse.urlencode({"q": q, "limit_per_type": 25})
+        )
         try:
-            batch = fetch_json(u, timeout=20)
-            if isinstance(batch, list):
-                for ev in batch:
-                    eid = ev.get("id")
-                    if eid not in seen_ids:
-                        seen_ids.add(eid)
-                        events.append(ev)
-        except Exception:
-            continue
+            data = fetch_json(url, timeout=20)
+            batch = data.get("events", []) if isinstance(data, dict) else (data if isinstance(data, list) else [])
+            for ev in batch:
+                if not isinstance(ev, dict):
+                    continue
+                eid = ev.get("id") or ev.get("slug")
+                if eid and eid not in seen_ids:
+                    seen_ids.add(eid)
+                    events.append(ev)
+        except Exception as e:
+            print(f"[WARN] Polymarket search '{q}' failed: {e}")
 
     exclude_terms = [
         "local", "mayor", "london", "scotland", "scottish", "wales", "welsh",
         "senedd", "by-election", "byelection", "council", "most seats",
-        "prime minister", "next pm", "party", "majority", "leader", "reform",
+        "prime minister", "next pm", "majority", "leader", "chancellor",
+        "no confidence", "out by", "resign", "seat", "coalition",
     ]
 
     candidates = []
     for ev in events:
-        title = (ev.get("title") or "").lower()
-        if not any(k in title for k in ("uk ", "u.k.", "united kingdom", "british")):
+        if ev.get("closed"):
             continue
-        if not any(k in title for k in ("election called", "snap election", "general election")):
-            continue
-        if any(bad in title for bad in exclude_terms):
+        ev_title = (ev.get("title") or "").lower()
+        if any(bad in ev_title for bad in exclude_terms):
             continue
 
         for m in ev.get("markets") or []:
-            if m.get("closed"):
+            if m.get("closed") or m.get("active") is False:
                 continue
-            q = (m.get("question") or ev.get("title") or "").lower()
-            if any(bad in q for bad in exclude_terms):
+            q_text = (m.get("question") or ev.get("title") or "").lower()
+            combined = f"{ev_title} {q_text}"
+
+            if not any(k in combined for k in ("uk", "u.k.", "united kingdom", "british")):
+                continue
+            if not any(k in combined for k in ("election called", "snap election", "general election", "election by", "election before")):
+                continue
+            if any(bad in combined for bad in exclude_terms):
                 continue
 
-            end_dt = parse_iso_date(m.get("endDate") or ev.get("endDate"))
+            end_dt = parse_iso_date(m.get("endDate") or m.get("endDateIso") or ev.get("endDate"))
             if not end_dt:
                 continue
             days_out = (end_dt - today).days
@@ -143,7 +152,7 @@ def fetch_polymarket_snap(today):
                 continue
 
             vol = safe_float(m.get("volumeNum") or m.get("volume")) or 0.0
-            if vol < 10000:
+            if vol < 1000:
                 continue
 
             best_bid = safe_float(m.get("bestBid"))
@@ -174,6 +183,7 @@ def fetch_polymarket_snap(today):
                     {
                         "source": "Polymarket",
                         "title": m.get("question") or ev.get("title"),
+                        "slug": ev.get("slug"),
                         "end_date": end_dt.isoformat(),
                         "days_out": days_out,
                         "prob_pct": round(prob, 1),
@@ -189,7 +199,6 @@ def fetch_polymarket_snap(today):
 
 
 def kalshi_midpoint_pct(m):
-    # Support both newer *_dollars fields (0.00-1.00) and legacy cent fields (0-100)
     yb_d = safe_float(m.get("yes_bid_dollars"))
     ya_d = safe_float(m.get("yes_ask_dollars"))
     if yb_d is not None and ya_d is not None and (yb_d > 0 or ya_d > 0):
@@ -214,7 +223,6 @@ def fetch_kalshi_markets(today):
     snap_candidates = []
     year_breakdown = {}
 
-    # 1. Near-term snap election contract (KXSNAPUK)
     snap_data = fetch_json(
         "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXSNAPUK&status=open&limit=50",
         timeout=20,
@@ -229,7 +237,7 @@ def fetch_kalshi_markets(today):
         prob = kalshi_midpoint_pct(m)
         if prob is None:
             continue
-        vol = safe_float(m.get("volume")) or 0.0
+        vol = safe_float(m.get("volume") or m.get("volume_fp")) or 0.0
         snap_candidates.append(
             {
                 "source": "Kalshi",
@@ -242,7 +250,6 @@ def fetch_kalshi_markets(today):
             }
         )
 
-    # 2. Election year contracts (KXUKGEYEAR)
     try:
         yr_data = fetch_json(
             "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXUKGEYEAR&status=open&limit=50",
@@ -362,7 +369,6 @@ def parse_wikimedia_polls():
         lab = safe_float(r[c_lab]) if c_lab < len(r) else None
         if not dt or lab is None:
             continue
-        # Wikimedia .tab may store shares as decimals (0.25) or percentages (25)
         scale = 100.0 if lab <= 1.0 else 1.0
         polls.append(
             {
@@ -484,42 +490,83 @@ def collect_polls(today, prev):
 
 
 # ---------------------------------------------------------------------------
-# PILLAR 3: WESTMINSTER PRESS SPECULATION (GDELT DOC 2.0 — CAPPED AT AMBER)
+# PILLAR 3: WESTMINSTER PRESS SPECULATION (GDELT -> GOOGLE NEWS UK RSS FALLBACK)
 # ---------------------------------------------------------------------------
-def collect_press_smoke(prev):
+def fetch_gdelt_press():
+    query = 'sourcecountry:UK ("snap election" OR "early general election")'
+    params = urllib.parse.urlencode(
+        {
+            "query": query,
+            "mode": "TimelineVolRaw",
+            "timespan": "30d",
+            "format": "json",
+        }
+    )
+    url = f"https://api.gdeltproject.org/api/v2/doc/doc?{params}"
+    data = fetch_json(url, timeout=14, require_json_ct=True)
+
+    series = (data.get("timeline") or [{}])[0].get("data") or []
+    daily_counts = []
+    for point in series:
+        val = safe_float(point.get("value"))
+        if val is not None:
+            daily_counts.append(val)
+
+    if not daily_counts:
+        raise ValueError("Empty GDELT timeline series")
+
+    last_7 = daily_counts[-7:] if len(daily_counts) >= 7 else daily_counts
+    articles_7d = int(round(sum(last_7)))
+    articles_30d = int(round(sum(daily_counts)))
+    avg_7d = sum(last_7) / max(len(last_7), 1)
+    avg_30d = sum(daily_counts) / max(len(daily_counts), 1)
+    ratio = round(avg_7d / max(avg_30d, 0.5), 2)
+    return ratio, articles_7d, articles_30d, "GDELT DOC 2.0 (UK Press)"
+
+
+def fetch_google_news_uk_rss(now):
+    q = '("snap election" OR "early general election") (Westminster OR "No 10" OR "Downing Street" OR Burnham) when:30d'
+    url = (
+        "https://news.google.com/rss/search?"
+        + urllib.parse.urlencode({"q": q, "hl": "en-GB", "gl": "GB", "ceid": "GB:en"})
+    )
+    xml_body, _ = fetch_text(url, timeout=15, accept="application/rss+xml, application/xml, text/xml")
+    root = ET.fromstring(xml_body)
+    items = root.findall(".//item")
+
+    cutoff_7d = now - datetime.timedelta(days=7)
+    cutoff_30d = now - datetime.timedelta(days=30)
+    articles_7d = 0
+    articles_30d = 0
+
+    for item in items:
+        pub_el = item.find("pubDate")
+        if pub_el is None or not pub_el.text:
+            continue
+        try:
+            dt = email.utils.parsedate_to_datetime(pub_el.text)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=datetime.timezone.utc)
+        except Exception:
+            continue
+        if dt >= cutoff_30d:
+            articles_30d += 1
+            if dt >= cutoff_7d:
+                articles_7d += 1
+
+    avg_7d = articles_7d / 7.0
+    avg_30d = articles_30d / 30.0
+    ratio = round(avg_7d / max(avg_30d, 0.3), 2) if articles_30d > 0 else 1.0
+    return ratio, articles_7d, articles_30d, "Google News UK RSS"
+
+
+def collect_press_smoke(now, prev):
     try:
-        domain_clause = " OR ".join(f"domain:{d}" for d in UK_NEWS_DOMAINS)
-        query = (
-            f'({domain_clause}) ("snap election" OR "early general election" OR "early election") '
-            '("No 10" OR "Downing Street" OR "Burnham" OR "Labour" OR "Westminster")'
-        )
-        params = urllib.parse.urlencode(
-            {
-                "query": query,
-                "mode": "TimelineVolRaw",
-                "timespan": "30d",
-                "format": "json",
-            }
-        )
-        url = f"https://api.gdeltproject.org/api/v2/doc/doc?{params}"
-        data = fetch_json(url, timeout=25, require_json_ct=True)
-
-        series = (data.get("timeline") or [{}])[0].get("data") or []
-        daily_counts = []
-        for point in series:
-            val = safe_float(point.get("value"))
-            if val is not None:
-                daily_counts.append(val)
-
-        if not daily_counts:
-            raise ValueError("Empty GDELT timeline series")
-
-        last_7 = daily_counts[-7:] if len(daily_counts) >= 7 else daily_counts
-        articles_7d = int(round(sum(last_7)))
-        articles_30d = int(round(sum(daily_counts)))
-        avg_7d = sum(last_7) / max(len(last_7), 1)
-        avg_30d = sum(daily_counts) / max(len(daily_counts), 1)
-        ratio = round(avg_7d / max(avg_30d, 0.5), 2)
+        try:
+            ratio, articles_7d, articles_30d, src = fetch_gdelt_press()
+        except Exception as e:
+            print(f"[WARN] GDELT failed ({e}); using Google News UK RSS fallback")
+            ratio, articles_7d, articles_30d, src = fetch_google_news_uk_rss(now)
 
         # Press chatter is intentionally CAPPED AT AMBER (never Red)
         light = "amber" if (ratio >= 1.8 and articles_7d >= 5) else "green"
@@ -529,12 +576,13 @@ def collect_press_smoke(prev):
             "ratio_7d_vs_30d": ratio,
             "articles_7d": articles_7d,
             "articles_30d": articles_30d,
+            "source": src,
             "capped_at_amber": True,
             "fetched_utc": iso_utc(),
             "stale": False,
         }
     except Exception as e:
-        print(f"[WARN] GDELT press pillar carry-forward: {e}")
+        print(f"[WARN] Press pillar carry-forward: {e}")
         if prev:
             out = dict(prev)
             out["stale"] = True
@@ -544,6 +592,7 @@ def collect_press_smoke(prev):
             "ratio_7d_vs_30d": 1.0,
             "articles_7d": 0,
             "articles_30d": 0,
+            "source": "Pending",
             "capped_at_amber": True,
             "fetched_utc": iso_utc(),
             "stale": True,
@@ -616,7 +665,6 @@ def fetch_uk_bank_holidays():
         ew = data.get("england-and-wales", {}).get("events", [])
         return {ev["date"] for ev in ew if ev.get("date")}
     except Exception:
-        # Fallback core 2027-2029 England & Wales bank holidays
         return {
             "2027-01-01", "2027-03-26", "2027-03-29", "2027-05-03", "2027-05-31", "2027-08-30",
             "2028-01-03", "2028-04-14", "2028-04-17", "2028-05-01", "2028-05-29", "2028-08-28",
@@ -661,7 +709,6 @@ def build_statutory_windows(today, bank_holidays):
             }
         )
 
-    # Always keep next 2 upcoming windows + the hard statutory limit
     statutory_entry = [w for w in upcoming if w["polling_date"] == STATUTORY_LIMIT.isoformat()]
     other_entries = [w for w in upcoming if w["polling_date"] != STATUTORY_LIMIT.isoformat()][:2]
     return {
@@ -717,14 +764,13 @@ def main():
 
     markets = collect_markets(today, prev_pillars.get("markets"))
     polls = collect_polls(today, prev_pillars.get("polls"))
-    press = collect_press_smoke(prev_pillars.get("press"))
+    press = collect_press_smoke(now, prev_pillars.get("press"))
     parliament = collect_parliament_status(today, prev_pillars.get("parliament"))
     bank_holidays = fetch_uk_bank_holidays()
     statutory = build_statutory_windows(today, bank_holidays)
 
     master = compute_master_tier(markets, polls, press, parliament)
 
-    # Update rolling daily history (max 180 days)
     today_str = today.isoformat()
     today_snap = {
         "date": today_str,
@@ -739,7 +785,6 @@ def main():
     history.sort(key=lambda x: x["date"])
     history = history[-180:]
 
-    # Calculate 7-day shifts from history
     target_7d = (today - datetime.timedelta(days=7)).isoformat()
     ref_7d = None
     for h in history:
@@ -762,7 +807,7 @@ def main():
     )
 
     output = {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "updated_utc": iso_utc(now),
         "master": master,
         "shifts": {
@@ -789,7 +834,7 @@ def main():
         f"[OK] Tier {master['tier_num']} ({master['code']}) | "
         f"Markets: {markets.get('blended_prob_pct')}% ({markets['light']}) | "
         f"Lab Floor: {polls.get('labour_floor')}% ({polls['light']}) | "
-        f"Press: {press.get('ratio_7d_vs_30d')}x ({press['light']}) | "
+        f"Press: {press.get('ratio_7d_vs_30d')}x [{press.get('source')}] ({press['light']}) | "
         f"Parliament: {parliament.get('status_label')} ({parliament['light']})"
     )
 
