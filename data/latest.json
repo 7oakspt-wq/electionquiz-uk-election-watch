@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "updated_utc": "2026-12-08T12:01:00Z",
+  "updated_utc": "2026-12-08T16:01:01Z",
   "master": {
     "code": "MURMURS",
     "label": "MURMURS",
@@ -42,41 +42,41 @@
         "2027": 15.0,
         "2026": 2.0
       },
-      "fetched_utc": "2026-12-08T12:01:01Z",
+      "fetched_utc": "2026-12-08T16:01:02Z",
       "stale": false
     },
     "polls": {
       "light": "green",
-      "labour_floor": 25.0,
+      "labour_floor": 24.0,
       "labour_ceiling": 33.0,
-      "labour_avg": 29.0,
-      "con_avg": 21.9,
+      "labour_avg": 28.1,
+      "con_avg": 22.0,
       "reform_avg": 21.1,
       "runner_up_name": "Conservative",
-      "runner_up_avg": 21.9,
-      "labour_lead": 7.1,
-      "poll_count": 7,
-      "latest_poll_date": "2026-12-01",
+      "runner_up_avg": 22.0,
+      "labour_lead": 6.1,
+      "poll_count": 9,
+      "latest_poll_date": "2026-12-07",
       "source": "Wikimedia Commons (CC BY-SA 4.0)",
-      "fetched_utc": "2026-12-08T12:01:01Z",
+      "fetched_utc": "2026-12-08T16:01:02Z",
       "stale": false
     },
     "press": {
       "light": "green",
-      "ratio_7d_vs_30d": 1.22,
+      "ratio_7d_vs_30d": 1.27,
       "articles_7d": 8,
-      "articles_30d": 28,
+      "articles_30d": 27,
       "source": "Google News UK RSS",
       "capped_at_amber": true,
-      "fetched_utc": "2026-12-08T12:01:18Z",
+      "fetched_utc": "2026-12-08T16:01:18Z",
       "stale": false
     },
     "parliament": {
       "light": "green",
       "status_label": "In Session",
       "detail": "Normal Commons parliamentary business",
-      "fetched_utc": "2026-12-08T11:02:36Z",
-      "stale": true
+      "fetched_utc": "2026-12-08T16:01:18Z",
+      "stale": false
     }
   },
   "statutory": {
