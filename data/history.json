@@ -12,7 +12,8 @@
     "tier_num": 2,
     "tier_code": "MURMURS",
     "market_prob_pct": 27.0,
+    "labour_avg": 28.1,
     "labour_floor": 24.0,
-    "press_ratio": 1.22
+    "press_ratio": 0.42
   }
 ]
