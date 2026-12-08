@@ -2,8 +2,8 @@ name: Update UK Snap Election Watch Data
 
 on:
   schedule:
-    - cron: '15 */4 * * *'   # Runs automatically every 4 hours (UTC)
-  workflow_dispatch:          # Lets you run manually anytime
+    - cron: '17 1,5,9,13,17,21 * * *'   # Runs automatically every 4 hours (UTC)
+  workflow_dispatch:                    # Lets you run manually anytime
 
 permissions:
   contents: write
