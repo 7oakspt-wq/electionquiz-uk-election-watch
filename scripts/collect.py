@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Election Quiz UK — Automated Snap Election Watch Collector (v1.1)
+Election Quiz UK — Automated Snap Election Watch Collector (v1.2)
 Fetches free, keyless public feeds every 4 hours with strict fail-safe carry-forward:
-  1. Polymarket Gamma /public-search API + Kalshi Public API (KXSNAPUK & KXUKGEYEAR)
-  2. Wikimedia Commons UK Polling .tab (auto-fallback: ElectaMeter API)
-  3. GDELT DOC 2.0 API (auto-fallback: Google News UK RSS)
-  4. UK Parliament What's On API + GOV.UK Bank Holidays (25 working-day cutoffs)
+1. Polymarket Gamma /public-search API + Kalshi Public API (KXSNAPUK & KXUKGEYEAR)
+2. Wikimedia Commons UK Polling .tab (auto-fallback: ElectaMeter API) — scored on rolling average
+3. GDELT DOC 2.0 API (auto-fallback: Google News UK RSS) — ratio + 20-story weekly ceiling
+4. UK Parliament What's On API + GOV.UK Bank Holidays (25 working-day cutoffs)
 """
 
 import datetime
@@ -193,7 +193,6 @@ def fetch_polymarket_snap(today):
 
     if not candidates:
         return None
-    # Prefer the highest-volume active near-term snap contract
     candidates.sort(key=lambda x: (-x["volume_usd"], x["days_out"]))
     return candidates[0]
 
@@ -327,7 +326,7 @@ def collect_markets(today, prev):
 
 
 # ---------------------------------------------------------------------------
-# PILLAR 2: NATIONAL POLLING FLOOR (WIKIMEDIA COMMONS -> ELECTAMETER FALLBACK)
+# PILLAR 2: NATIONAL POLLING (WIKIMEDIA COMMONS -> ELECTAMETER FALLBACK)
 # ---------------------------------------------------------------------------
 def parse_wikimedia_polls():
     title = "Data:Opinion_polling_for_the_next_United_Kingdom_general_election_(post-2024).tab"
@@ -442,9 +441,10 @@ def collect_polls(today, prev):
 
         lab_lead = round(lab_avg - runner_up_avg, 1)
 
-        if lab_floor >= 31.0 and lab_lead >= 7.0:
+        # Scored on rolling 14-day Labour average + lead over runner-up
+        if lab_avg >= 33.0 and lab_lead >= 8.0:
             light = "red"
-        elif lab_floor >= 28.0 and lab_lead >= 5.0:
+        elif lab_avg >= 30.0 and lab_lead >= 6.0:
             light = "amber"
         else:
             light = "green"
@@ -493,7 +493,7 @@ def collect_polls(today, prev):
 # PILLAR 3: WESTMINSTER PRESS SPECULATION (GDELT -> GOOGLE NEWS UK RSS FALLBACK)
 # ---------------------------------------------------------------------------
 def fetch_gdelt_press():
-    query = 'sourcecountry:UK ("snap election" OR "early general election")'
+    query = 'sourcecountry:UK ("snap election" OR "early general election") (Westminster OR "Downing Street" OR "Prime Minister" OR Commons)'
     params = urllib.parse.urlencode(
         {
             "query": query,
@@ -525,7 +525,7 @@ def fetch_gdelt_press():
 
 
 def fetch_google_news_uk_rss(now):
-    q = '("snap election" OR "early general election") (Westminster OR "No 10" OR "Downing Street" OR Burnham) when:30d'
+    q = '("snap election" OR "early general election") (Westminster OR "No 10" OR "Downing Street" OR "Prime Minister" OR Commons OR Burnham) when:30d'
     url = (
         "https://news.google.com/rss/search?"
         + urllib.parse.urlencode({"q": q, "hl": "en-GB", "gl": "GB", "ceid": "GB:en"})
@@ -568,8 +568,9 @@ def collect_press_smoke(now, prev):
             print(f"[WARN] GDELT failed ({e}); using Google News UK RSS fallback")
             ratio, articles_7d, articles_30d, src = fetch_google_news_uk_rss(now)
 
-        # Press chatter is intentionally CAPPED AT AMBER (never Red)
-        light = "amber" if (ratio >= 1.8 and articles_7d >= 5) else "green"
+        # Press chatter is intentionally CAPPED AT AMBER (never Red).
+        # Absolute ceiling (>= 20 stories/7d) prevents sustained chatter from normalising the 30d baseline.
+        light = "amber" if ((ratio >= 1.8 and articles_7d >= 5) or articles_7d >= 20) else "green"
 
         return {
             "light": light,
@@ -777,6 +778,7 @@ def main():
         "tier_num": master["tier_num"],
         "tier_code": master["code"],
         "market_prob_pct": markets.get("blended_prob_pct"),
+        "labour_avg": polls.get("labour_avg"),
         "labour_floor": polls.get("labour_floor"),
         "press_ratio": press.get("ratio_7d_vs_30d"),
     }
@@ -803,11 +805,11 @@ def main():
     divergence_alert = bool(
         market_delta_7d is not None
         and market_delta_7d >= 8.0
-        and (polls.get("labour_floor") or 0) < 28.0
+        and (polls.get("labour_avg") or 0) < 30.0
     )
 
     output = {
-        "schema_version": "1.1",
+        "schema_version": "1.2",
         "updated_utc": iso_utc(now),
         "master": master,
         "shifts": {
@@ -830,11 +832,13 @@ def main():
     with open(HISTORY_PATH, "w", encoding="utf-8") as f:
         json.dump(history, f, indent=2)
 
+    lead_val = polls.get("labour_lead")
+    lead_str = f"{lead_val:+.1f}" if isinstance(lead_val, (int, float)) else "n/a"
     print(
         f"[OK] Tier {master['tier_num']} ({master['code']}) | "
         f"Markets: {markets.get('blended_prob_pct')}% ({markets['light']}) | "
-        f"Lab Floor: {polls.get('labour_floor')}% ({polls['light']}) | "
-        f"Press: {press.get('ratio_7d_vs_30d')}x [{press.get('source')}] ({press['light']}) | "
+        f"Lab Avg: {polls.get('labour_avg')}% ({lead_str} lead, {polls['light']}) | "
+        f"Press: {press.get('articles_7d')}w / {press.get('ratio_7d_vs_30d')}x [{press.get('source')}] ({press['light']}) | "
         f"Parliament: {parliament.get('status_label')} ({parliament['light']})"
     )
 
