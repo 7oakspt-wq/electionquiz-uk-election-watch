@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
 """
-Election Quiz UK - Automated Polls, Most Seats Odds & Next PM Collector (v1.0)
+Election Quiz UK - Automated Polls, Most Seats Odds & Next PM Collector (v1.1)
 
 Writes standalone JSON feeds inside electionquiz-uk-election-watch without
 touching the Snap Election Tracker files:
-  - data/odds_polls_latest.json
-  - data/odds_polls_history.json
+- data/odds_polls_latest.json
+- data/odds_polls_history.json
 
 Feeds:
-  1. National GB Polls: Wikimedia Commons .tab (CC BY-SA 4.0) with automatic
-     ElectaMeter API fallback. Deduplicated to latest poll per firm (30-day
-     rolling window, with quiet-period fallback).
-  2. Most Seats Odds: Kalshi Public API (KXUKPARTY-29, bid-ask midpoint,
-     overround-normalised if total > 103%).
-  3. Next UK Prime Minister (Auto-Wired Liquidity Gate): Scans Kalshi
-     (KXNEXTUKPRIMEMIN / KXNEXTUKPM) and Polymarket (/public-search). Stays
-     in 'monitoring' mode until total market volume reaches $20,000+.
+1. National GB Polls: Wikimedia Commons .tab (CC BY-SA 4.0) with automatic
+   ElectaMeter API fallback. Deduplicated to latest poll per firm (30-day
+   rolling window, with quiet-period fallback).
+2. Most Seats Odds: Kalshi Public API (KXUKPARTY-29, bid-ask midpoint,
+   overround-normalised if total > 103%).
+3. Next UK Prime Minister (Auto-Wired Liquidity Gate): Scans Kalshi
+   (KXNEXTUKPRIMEMIN / KXNEXTUKPM) and Polymarket (/public-search). Stays
+   in 'monitoring' mode until total market volume reaches $20,000+.
 """
 
 import datetime
@@ -361,6 +361,16 @@ def collect_polls(today, prev_polls):
 # ---------------------------------------------------------------------------
 # 2. MOST SEATS ODDS (KALSHI KXUKPARTY-29, MIDPOINT PRICED)
 # ---------------------------------------------------------------------------
+def kalshi_volume(market):
+    v = safe_float(market.get("volume"))
+    if v is not None and v > 0:
+        return v
+    v_fp = safe_float(market.get("volume_fp"))
+    if v_fp is not None and v_fp > 0:
+        return v_fp
+    return v if v is not None else (v_fp or 0.0)
+
+
 def kalshi_cent_val(market, cent_key, dollar_key):
     val = safe_float(market.get(cent_key))
     if val is not None:
@@ -461,7 +471,7 @@ def collect_most_seats_odds(prev_odds):
                 raise ValueError("No open Kalshi KXUKPARTY markets found")
             best_ev = max(
                 by_event.keys(),
-                key=lambda ev: sum(safe_float(x.get("volume")) or 0.0 for x in by_event[ev]),
+                key=lambda ev: sum(kalshi_volume(x) for x in by_event[ev]),
             )
             markets = by_event[best_ev]
 
@@ -475,7 +485,7 @@ def collect_most_seats_odds(prev_odds):
 
         for m in markets:
             mid, bid, ask, method = kalshi_midpoint_pct(m)
-            vol = safe_float(m.get("volume")) or 0.0
+            vol = kalshi_volume(m)
             total_volume += vol
             party_key = map_kalshi_party(m)
             parsed_rows.append(
@@ -571,7 +581,7 @@ def scan_kalshi_next_pm(today):
                 close_dt = parse_iso_date(ev_markets[0].get("close_time") or ev_markets[0].get("expiration_time"))
                 if close_dt and (close_dt - today).days < 30:
                     continue
-                vol_usd = sum(safe_float(m.get("volume")) or 0.0 for m in ev_markets)
+                vol_usd = sum(kalshi_volume(m) for m in ev_markets)
                 candidates = []
                 for m in ev_markets:
                     mid, _, _, _ = kalshi_midpoint_pct(m)
@@ -635,8 +645,8 @@ def scan_polymarket_next_pm(today):
         if len(ev_markets) < 2:
             continue
 
-        vol_usd = safe_float(ev.get("volume")) or sum(
-            safe_float(m.get("volume")) or 0.0 for m in ev_markets
+        vol_usd = safe_float(ev.get("volumeNum") or ev.get("volume")) or sum(
+            safe_float(m.get("volumeNum") or m.get("volume")) or 0.0 for m in ev_markets
         )
 
         candidates = []
