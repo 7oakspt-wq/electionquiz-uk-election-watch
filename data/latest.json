@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "updated_utc": "2026-12-09T19:02:21Z",
+  "updated_utc": "2026-12-09T19:04:29Z",
   "master": {
     "code": "MURMURS",
     "label": "MURMURS",
@@ -42,7 +42,7 @@
         "2027": 15.0,
         "2026": 2.0
       },
-      "fetched_utc": "2026-12-09T19:02:22Z",
+      "fetched_utc": "2026-12-09T19:04:30Z",
       "stale": false
     },
     "polls": {
@@ -58,7 +58,7 @@
       "poll_count": 9,
       "latest_poll_date": "2026-12-07",
       "source": "Wikimedia Commons (CC BY-SA 4.0)",
-      "fetched_utc": "2026-12-09T19:02:22Z",
+      "fetched_utc": "2026-12-09T19:04:31Z",
       "stale": false
     },
     "press": {
@@ -68,14 +68,14 @@
       "articles_30d": 67,
       "source": "Google News UK RSS",
       "capped_at_amber": true,
-      "fetched_utc": "2026-12-09T19:02:37Z",
+      "fetched_utc": "2026-12-09T19:04:43Z",
       "stale": false
     },
     "parliament": {
       "light": "green",
       "status_label": "In Session",
       "detail": "Normal Commons parliamentary business",
-      "fetched_utc": "2026-12-09T19:02:37Z",
+      "fetched_utc": "2026-12-09T19:04:44Z",
       "stale": false
     }
   },
