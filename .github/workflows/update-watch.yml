@@ -3,7 +3,7 @@ name: Update UK Snap Election Watch Data
 on:
   schedule:
     - cron: '17 1,5,9,13,17,21 * * *'   # Runs automatically every 4 hours (UTC)
-  workflow_dispatch:                    # Lets you run manually anytime
+  workflow_dispatch:                    # Triggered manually or via cron-job.org
 
 permissions:
   contents: write
@@ -20,13 +20,26 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Run Automated Signal Collector
+      - name: Run Snap Election Watch Collector
+        id: snap_collector
+        continue-on-error: true
         run: python3 scripts/collect.py
 
-      - name: Commit Updated JSON Feed
+      - name: Run Polls & Odds Collector
+        id: odds_collector
+        continue-on-error: true
+        run: python3 scripts/odds_polls_collect.py
+
+      - name: Commit Updated JSON Feeds
         run: |
           git config user.name "ElectionQuiz Watch Bot"
           git config user.email "info@electionquiz.co.uk"
-          git add data/latest.json data/history.json
-          git diff --staged --quiet || git commit -m "Update Snap Election Watch ($(date -u +'%Y-%m-%d %H:%MZ'))"
+          git add data/*.json
+          git diff --staged --quiet || git commit -m "Update UK Election Feeds ($(date -u +'%Y-%m-%d %H:%MZ'))"
           git push
+
+      - name: Report Collector Failure (After Safe Push)
+        if: steps.snap_collector.outcome == 'failure' || steps.odds_collector.outcome == 'failure'
+        run: |
+          echo "Collector error detected (snap=${{ steps.snap_collector.outcome }}, odds=${{ steps.odds_collector.outcome }}). Healthy feed was still pushed."
+          exit 1
