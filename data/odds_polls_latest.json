@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "updated_utc": "2026-12-09T19:16:32Z",
+  "polls": {
+    "parties": {
+      "labour": 29.0,
+      "conservative": 21.9,
+      "reform": 21.1,
+      "libdem": 9.8,
+      "green": 9.2
+    },
+    "other_pct": 9.0,
+    "five_party_sum_pct": 91.0,
+    "pollster_count": 8,
+    "window_days": 30,
+    "latest_poll_date": "2026-12-07",
+    "pollsters": [
+      {
+        "name": "YouGov",
+        "date": "2026-12-07"
+      },
+      {
+        "name": "Find Out Now",
+        "date": "2026-12-03"
+      },
+      {
+        "name": "Prolific",
+        "date": "2026-12-02"
+      },
+      {
+        "name": "More in Common",
+        "date": "2026-12-01"
+      },
+      {
+        "name": "Deltapoll",
+        "date": "2026-11-30"
+      },
+      {
+        "name": "Survation",
+        "date": "2026-11-27"
+      },
+      {
+        "name": "BMG Research",
+        "date": "2026-11-26"
+      },
+      {
+        "name": "Opinium",
+        "date": "2026-11-20"
+      }
+    ],
+    "source": "ElectaMeter Public API",
+    "fetched_utc": "2026-12-09T19:16:31Z",
+    "stale": false,
+    "error": null
+  },
+  "most_seats": {
+    "contract": "Most Seats at Next UK General Election",
+    "source": "Kalshi",
+    "event_ticker": "KXUKPARTY-29",
+    "close_time": "2029-08-31T14:00:00Z",
+    "parties": {
+      "labour": 40.5,
+      "conservative": 22.5,
+      "reform": 26.0,
+      "libdem": 0.8,
+      "green": 1.2
+    },
+    "other_pct": 9.0,
+    "raw_sum_pct": 95.35,
+    "normalized": false,
+    "total_volume_contracts": 0,
+    "other_notable": {
+      "restore_britain": {
+        "ticker": "KXUKPARTY-29-REST",
+        "raw_pct": 3.7,
+        "volume_contracts": 0,
+        "pct": 3.7
+      }
+    },
+    "fetched_utc": "2026-12-09T19:16:31Z",
+    "stale": false,
+    "error": null
+  },
+  "next_pm": {
+    "status": "monitoring",
+    "unlocked": false,
+    "threshold_usd": 20000,
+    "current_volume_usd": 0.0,
+    "monitored_source": "Kalshi",
+    "contract_id": "KXNEXTUKPRIMEMIN-35JAN01",
+    "close_date": "2035-01-08",
+    "top_candidates": [],
+    "fetched_utc": "2026-12-09T19:16:32Z",
+    "stale": false,
+    "error": null
+  },
+  "shifts": {
+    "deltas_ready": false,
+    "days_logged": 1,
+    "baseline_date": null,
+    "polls_7d": {
+      "labour": null,
+      "conservative": null,
+      "reform": null,
+      "libdem": null,
+      "green": null
+    },
+    "odds_7d": {
+      "labour": null,
+      "conservative": null,
+      "reform": null,
+      "libdem": null,
+      "green": null
+    }
+  }
+}
