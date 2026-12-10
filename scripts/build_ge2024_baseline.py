@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Election Quiz UK - One-Time GE2024 Constituency Baseline Builder (v1.1)
+Election Quiz UK - One-Time GE2024 Constituency Baseline Builder (v1.2)
 Reads the official House of Commons Library GE2024 constituency CSV
 (CBP-10009, Open Parliament Licence v3.0) from local repo storage (or URL
 fallback), validates exact 650-seat reproduction using the Baxter symmetric
@@ -23,7 +23,7 @@ USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTM
 OUT_PATH = os.path.join("data", "ge2024_baseline.json")
 
 GB_PARTIES = ("lab", "con", "ref", "ld", "grn", "snp", "pc", "oth")
-PR_PARTIES = ("lab", "con", "ref", "ld", "grn", "snp", "pc")
+NAMED_PARTIES = ("lab", "con", "ref", "ld", "grn", "snp", "pc")
 COUNTRY_NAMES = ("England", "Scotland", "Wales")
 
 
@@ -148,7 +148,7 @@ def baxter_swing_share(v_seat, n_base, n_target, non_standing_dampener=0.65):
 
 def simulate_gb_seats(gb_seats, regions, base_by_country, target_by_country, pr_threshold=0.0):
     fptp = {p: 0 for p in ("lab", "con", "ref", "ld", "grn", "snp", "pc", "ind", "spk", "oth")}
-    reg_votes = [{p: 0.0 for p in PR_PARTIES} for _ in range(len(regions))]
+    reg_votes = [{p: 0.0 for p in NAMED_PARTIES} for _ in range(len(regions))]
 
     for row in gb_seats:
         reg_idx, ctry_idx, valid, flags = row[0], row[1], row[2], row[3]
@@ -187,16 +187,18 @@ def simulate_gb_seats(gb_seats, regions, base_by_country, target_by_country, pr_
                 proj[p] *= scale
             ind_pct *= scale
 
-        for p in PR_PARTIES:
+        for p in NAMED_PARTIES:
             reg_votes[reg_idx][p] += (proj[p] / 100.0) * valid
 
         if flags == 1:
             fptp["spk"] += 1
             continue
 
-        best_party = "oth"
+        # Only individual named parties (or a verified 2024 winning independent) can win an FPTP seat;
+        # the combined 'oth' bucket of multiple minor losing candidates is never treated as one candidate.
+        best_party = "lab"
         best_val = -1.0
-        for p in GB_PARTIES:
+        for p in NAMED_PARTIES:
             if proj[p] > best_val:
                 best_val = proj[p]
                 best_party = p
@@ -204,7 +206,7 @@ def simulate_gb_seats(gb_seats, regions, base_by_country, target_by_country, pr_
             best_party = "ind"
         fptp[best_party] += 1
 
-    pr = {p: 0 for p in PR_PARTIES}
+    pr = {p: 0 for p in NAMED_PARTIES}
     for r_idx, reg_info in enumerate(regions):
         r_seats = reg_info["seats"]
         r_v = reg_votes[r_idx]
@@ -213,12 +215,12 @@ def simulate_gb_seats(gb_seats, regions, base_by_country, target_by_country, pr_
             continue
 
         eligible = []
-        for p in PR_PARTIES:
+        for p in NAMED_PARTIES:
             share_pct = (r_v[p] / r_tot) * 100.0
             if r_v[p] > 0.0 and share_pct >= pr_threshold:
                 eligible.append(p)
         if not eligible:
-            eligible = [max(PR_PARTIES, key=lambda p: r_v[p])]
+            eligible = [max(NAMED_PARTIES, key=lambda p: r_v[p])]
 
         won = {p: 0 for p in eligible}
         for _ in range(r_seats):
