@@ -1,23 +1,31 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-09T20:01:18Z",
+  "updated_utc": "2026-12-10T00:01:27Z",
   "polls": {
     "parties": {
-      "labour": 29.0,
-      "conservative": 21.9,
-      "reform": 21.1,
-      "libdem": 9.8,
-      "green": 9.2
+      "labour": 28.6,
+      "conservative": 22.2,
+      "reform": 21.0,
+      "libdem": 9.7,
+      "green": 9.7
     },
-    "other_pct": 9.0,
-    "five_party_sum_pct": 91.0,
-    "pollster_count": 8,
+    "other_pct": 8.8,
+    "five_party_sum_pct": 91.2,
+    "pollster_count": 9,
     "window_days": 30,
-    "latest_poll_date": "2026-12-07",
+    "latest_poll_date": "2026-12-08",
     "pollsters": [
+      {
+        "name": "More in Common",
+        "date": "2026-12-08"
+      },
       {
         "name": "YouGov",
         "date": "2026-12-07"
+      },
+      {
+        "name": "Freshwater Strategy",
+        "date": "2026-12-06"
       },
       {
         "name": "Find Out Now",
@@ -26,10 +34,6 @@
       {
         "name": "Prolific",
         "date": "2026-12-02"
-      },
-      {
-        "name": "More in Common",
-        "date": "2026-12-01"
       },
       {
         "name": "Deltapoll",
@@ -49,7 +53,7 @@
       }
     ],
     "source": "ElectaMeter Public API",
-    "fetched_utc": "2026-12-09T20:01:17Z",
+    "fetched_utc": "2026-12-10T00:01:26Z",
     "stale": false,
     "error": null
   },
@@ -66,18 +70,18 @@
       "green": 1.2
     },
     "other_pct": 9.0,
-    "raw_sum_pct": 95.35,
+    "raw_sum_pct": 95.3,
     "normalized": false,
     "total_volume_contracts": 277893,
     "other_notable": {
       "restore_britain": {
         "ticker": "KXUKPARTY-29-REST",
-        "raw_pct": 3.7,
+        "raw_pct": 3.65,
         "volume_contracts": 106214,
-        "pct": 3.7
+        "pct": 3.6
       }
     },
-    "fetched_utc": "2026-12-09T20:01:17Z",
+    "fetched_utc": "2026-12-10T00:01:26Z",
     "stale": false,
     "error": null
   },
@@ -90,13 +94,13 @@
     "contract_id": "KXNEXTUKPRIMEMIN-35JAN01",
     "close_date": "2035-01-08",
     "top_candidates": [],
-    "fetched_utc": "2026-12-09T20:01:18Z",
+    "fetched_utc": "2026-12-10T00:01:27Z",
     "stale": false,
     "error": null
   },
   "shifts": {
     "deltas_ready": false,
-    "days_logged": 1,
+    "days_logged": 2,
     "baseline_date": null,
     "polls_7d": {
       "labour": null,

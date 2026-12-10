@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "updated_utc": "2026-12-09T20:01:01Z",
+  "updated_utc": "2026-12-10T00:01:03Z",
   "master": {
     "code": "MURMURS",
     "label": "MURMURS",
@@ -23,7 +23,7 @@
         "title": "Will the next UK election be called by June 30, 2027?",
         "slug": "uk-election-called-by",
         "end_date": "2027-07-01",
-        "days_out": 204,
+        "days_out": 203,
         "prob_pct": 27.0,
         "volume_usd": 13538.0
       },
@@ -32,7 +32,7 @@
         "ticker": "KXSNAPUK-27JAN01-28",
         "title": "Will the UK announce a snap election before Jan 2, 2028?",
         "end_date": "2028-01-02",
-        "days_out": 389,
+        "days_out": 388,
         "prob_pct": 27.5,
         "volume_contracts": 1639.0
       },
@@ -42,7 +42,7 @@
         "2027": 15.0,
         "2026": 2.0
       },
-      "fetched_utc": "2026-12-09T20:01:03Z",
+      "fetched_utc": "2026-12-10T00:01:04Z",
       "stale": false
     },
     "polls": {
@@ -58,50 +58,50 @@
       "poll_count": 9,
       "latest_poll_date": "2026-12-07",
       "source": "Wikimedia Commons (CC BY-SA 4.0)",
-      "fetched_utc": "2026-12-09T20:01:03Z",
+      "fetched_utc": "2026-12-10T00:01:05Z",
       "stale": false
     },
     "press": {
       "light": "green",
-      "ratio_7d_vs_30d": 0.32,
-      "articles_7d": 5,
-      "articles_30d": 67,
-      "source": "Google News UK RSS",
+      "ratio_7d_vs_30d": 0.0,
+      "articles_7d": 0,
+      "articles_30d": 4,
+      "source": "GDELT DOC 2.0 (UK Press)",
       "capped_at_amber": true,
-      "fetched_utc": "2026-12-09T20:01:16Z",
+      "fetched_utc": "2026-12-10T00:01:24Z",
       "stale": false
     },
     "parliament": {
       "light": "green",
       "status_label": "In Session",
       "detail": "Normal Commons parliamentary business",
-      "fetched_utc": "2026-12-09T20:01:16Z",
+      "fetched_utc": "2026-12-10T00:01:25Z",
       "stale": false
     }
   },
   "statutory": {
     "statutory_deadline": "2029-08-15",
-    "days_until_statutory_limit": 980,
+    "days_until_statutory_limit": 979,
     "windows": [
       {
         "label": "May 2027 Local Election Day",
         "polling_date": "2027-05-06",
         "dissolution_cutoff": "2027-03-31",
-        "days_to_cutoff": 112,
+        "days_to_cutoff": 111,
         "status": "OPEN"
       },
       {
         "label": "June 2027 Spring Snap Window",
         "polling_date": "2027-06-24",
         "dissolution_cutoff": "2027-05-19",
-        "days_to_cutoff": 161,
+        "days_to_cutoff": 160,
         "status": "OPEN"
       },
       {
         "label": "Statutory Legal Deadline",
         "polling_date": "2029-08-15",
         "dissolution_cutoff": "2029-07-11",
-        "days_to_cutoff": 945,
+        "days_to_cutoff": 944,
         "status": "OPEN"
       }
     ]
