@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0",
+  "updated_utc": "2026-12-10T15:56:30Z",
+  "polls": {
+    "source": "Wikipedia Opinion Polling (CC BY-SA 4.0)",
+    "fetched_utc": "2026-12-10T15:56:30Z",
+    "stale": false,
+    "error": null,
+    "window_days": 30,
+    "pollster_count": 10,
+    "latest_poll_date": "2026-12-08",
+    "pollsters": [
+      {
+        "name": "More in Common",
+        "date": "2026-12-08"
+      },
+      {
+        "name": "YouGov",
+        "date": "2026-12-07"
+      },
+      {
+        "name": "Freshwater Strategy",
+        "date": "2026-12-06"
+      },
+      {
+        "name": "Find Out Now",
+        "date": "2026-12-03"
+      },
+      {
+        "name": "Prolific",
+        "date": "2026-12-02"
+      },
+      {
+        "name": "Deltapoll",
+        "date": "2026-11-30"
+      },
+      {
+        "name": "Survation",
+        "date": "2026-11-27"
+      },
+      {
+        "name": "BMG Research",
+        "date": "2026-11-26"
+      },
+      {
+        "name": "Opinium",
+        "date": "2026-11-20"
+      },
+      {
+        "name": "Trajectory Partnership",
+        "date": "2026-11-12"
+      }
+    ],
+    "gb_shares": {
+      "lab": 28.6,
+      "con": 22.1,
+      "ref": 20.8,
+      "ld": 9.9,
+      "grn": 9.5,
+      "snp": 2.6,
+      "pc": 1.1,
+      "oth": 5.4
+    },
+    "snp_source": "national_gb_polls",
+    "pc_source": "subnational_wales"
+  },
+  "subnational": {
+    "scotland": {
+      "active": false,
+      "avgs": null,
+      "pollster_count": 0,
+      "window_days": 0,
+      "latest_poll_date": null
+    },
+    "wales": {
+      "active": true,
+      "avgs": {
+        "lab": 20.0,
+        "con": 16.0,
+        "ref": 23.0,
+        "ld": 5.0,
+        "grn": 8.5,
+        "pc": 22.5,
+        "oth": 5.0
+      },
+      "pollster_count": 2,
+      "window_days": 90,
+      "latest_poll_date": "2026-09-30"
+    }
+  },
+  "target_by_country": {
+    "england": {
+      "lab": 28.8665,
+      "con": 23.4118,
+      "ref": 21.7093,
+      "ld": 10.3488,
+      "grn": 9.9431,
+      "snp": 0.0,
+      "pc": 0.0,
+      "oth": 5.7205
+    },
+    "scotland": {
+      "lab": 30.3799,
+      "con": 12.0419,
+      "ref": 10.2723,
+      "ld": 7.9768,
+      "grn": 5.5064,
+      "snp": 31.4753,
+      "pc": 0.0,
+      "oth": 2.3473
+    },
+    "wales": {
+      "lab": 20.0,
+      "con": 16.0,
+      "ref": 23.0,
+      "ld": 5.0,
+      "grn": 8.5,
+      "snp": 0.0,
+      "pc": 22.5,
+      "oth": 5.0
+    }
+  },
+  "seats": {
+    "majority_working": 322,
+    "majority_nominal": 326,
+    "majority_division": 320,
+    "ni_total": 18,
+    "fptp_leader": "lab",
+    "fptp_leader_seats": 353,
+    "fptp_gb": {
+      "lab": 353,
+      "con": 151,
+      "ref": 35,
+      "ld": 63,
+      "grn": 4,
+      "snp": 13,
+      "pc": 7,
+      "ind": 5,
+      "spk": 1,
+      "oth": 0
+    },
+    "pr_0_gb": {
+      "lab": 197,
+      "con": 146,
+      "ref": 140,
+      "ld": 61,
+      "grn": 61,
+      "snp": 19,
+      "pc": 8
+    },
+    "pr_5_gb": {
+      "lab": 198,
+      "con": 146,
+      "ref": 140,
+      "ld": 60,
+      "grn": 61,
+      "snp": 19,
+      "pc": 8
+    }
+  }
+}
