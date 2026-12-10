@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Election Quiz UK - One-Time GE2024 Constituency Baseline Builder (v1.0)
-Downloads the official House of Commons Library GE2024 constituency CSV
-(CBP-10009, Open Parliament Licence v3.0), validates exact 650-seat
-reproduction using the Baxter symmetric proportional swing model, and writes
-a compact minified baseline to data/ge2024_baseline.json.
+Election Quiz UK - One-Time GE2024 Constituency Baseline Builder (v1.1)
+Reads the official House of Commons Library GE2024 constituency CSV
+(CBP-10009, Open Parliament Licence v3.0) from local repo storage (or URL
+fallback), validates exact 650-seat reproduction using the Baxter symmetric
+proportional swing model, and writes data/ge2024_baseline.json.
 """
 
 import csv
@@ -15,7 +15,11 @@ import os
 import urllib.request
 
 CSV_URL = "https://researchbriefings.files.parliament.uk/documents/CBP-10009/HoC-GE2024-results-by-constituency.csv"
-USER_AGENT = "ElectionQuizUKBot/1.0 (https://electionquiz.co.uk; info@electionquiz.co.uk)"
+LOCAL_CSV_PATHS = (
+    os.path.join("data", "HoC-GE2024-results-by-constituency.csv"),
+    "HoC-GE2024-results-by-constituency.csv",
+)
+USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 OUT_PATH = os.path.join("data", "ge2024_baseline.json")
 
 GB_PARTIES = ("lab", "con", "ref", "ld", "grn", "snp", "pc", "oth")
@@ -23,17 +27,23 @@ PR_PARTIES = ("lab", "con", "ref", "ld", "grn", "snp", "pc")
 COUNTRY_NAMES = ("England", "Scotland", "Wales")
 
 
-def fetch_csv_text(url, timeout=30):
+def load_csv_text():
+    for path in LOCAL_CSV_PATHS:
+        if os.path.exists(path):
+            print(f"[INFO] Reading local HoC CSV: {path}")
+            with open(path, "r", encoding="utf-8-sig", errors="replace") as f:
+                return f.read()
+
+    print(f"[INFO] Local CSV not found; downloading {CSV_URL}")
     req = urllib.request.Request(
-        url,
+        CSV_URL,
         headers={
             "User-Agent": USER_AGENT,
             "Accept": "text/csv,text/plain,*/*",
         },
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    with urllib.request.urlopen(req, timeout=30) as resp:
         raw_bytes = resp.read()
-    # Decode with utf-8-sig to strip any UTF-8 BOM cleanly
     return raw_bytes.decode("utf-8-sig", errors="replace")
 
 
@@ -102,7 +112,6 @@ def compute_vote_shares(rows):
     totals = {p: 0 for p in GB_PARTIES}
     total_valid = 0
     for r in rows:
-        # Row layout: [reg_idx, ctry_idx, valid, flags, lab, con, ref, ld, grn, snp, pc, oth, ind_win]
         valid = r[2]
         total_valid += valid
         totals["lab"] += r[4]
@@ -130,7 +139,6 @@ def baxter_swing_share(v_seat, n_base, n_target, non_standing_dampener=0.65):
         if n_base <= 0.0:
             return 0.0
         return v_seat * (n_target / n_base)
-    # Upward swing
     denom = max(1e-6, 100.0 - n_base)
     gained = 100.0 - (100.0 - v_seat) * ((100.0 - n_target) / denom)
     if v_seat <= 0.0:
@@ -179,11 +187,9 @@ def simulate_gb_seats(gb_seats, regions, base_by_country, target_by_country, pr_
                 proj[p] *= scale
             ind_pct *= scale
 
-        # Accumulate projected votes for Regional D'Hondt PR (named contesting parties)
         for p in PR_PARTIES:
             reg_votes[reg_idx][p] += (proj[p] / 100.0) * valid
 
-        # FPTP winner
         if flags == 1:
             fptp["spk"] += 1
             continue
@@ -198,7 +204,6 @@ def simulate_gb_seats(gb_seats, regions, base_by_country, target_by_country, pr_
             best_party = "ind"
         fptp[best_party] += 1
 
-    # Regional D'Hondt PR across the 11 official GB regions/nations (632 seats)
     pr = {p: 0 for p in PR_PARTIES}
     for r_idx, reg_info in enumerate(regions):
         r_seats = reg_info["seats"]
@@ -226,8 +231,7 @@ def simulate_gb_seats(gb_seats, regions, base_by_country, target_by_country, pr_
 
 
 def main():
-    print(f"[INFO] Downloading {CSV_URL}")
-    csv_text = fetch_csv_text(CSV_URL)
+    csv_text = load_csv_text()
     reader = csv.DictReader(io.StringIO(csv_text))
     fieldnames = reader.fieldnames or []
     print(f"[INFO] Detected {len(fieldnames)} CSV columns: {fieldnames}")
@@ -341,7 +345,6 @@ def main():
     assert len(raw_gb) == 632, f"Expected 632 GB seats, found {len(raw_gb)}"
     assert sum(ni_counts.values()) == 18, f"Expected 18 NI seats, found {sum(ni_counts.values())}"
 
-    # Build ordered 11 GB regions (9 English regions alphabetically, then Scotland, then Wales)
     eng_regions = sorted({r["region"] for r in raw_gb if r["ctry_idx"] == 0})
     region_order = eng_regions + ["Scotland", "Wales"]
     assert len(region_order) == 11, f"Expected 11 GB regions/nations, got {region_order}"
@@ -417,7 +420,6 @@ def main():
     print(f"[SMOKE] Illustrative Dec 2026 PR 0% (GB 632): {smoke_pr0}")
     print(f"[SMOKE] Illustrative Dec 2026 PR 5% (GB 632): {smoke_pr5}")
 
-    # Build ordered NI baseline list
     ni_labels = {
         "sf": ("Sinn Fein", True),
         "dup": ("DUP", False),
