@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-10T00:01:27Z",
+  "updated_utc": "2026-12-10T04:01:20Z",
   "polls": {
     "parties": {
       "labour": 28.6,
@@ -53,7 +53,7 @@
       }
     ],
     "source": "ElectaMeter Public API",
-    "fetched_utc": "2026-12-10T00:01:26Z",
+    "fetched_utc": "2026-12-10T04:01:19Z",
     "stale": false,
     "error": null
   },
@@ -63,25 +63,25 @@
     "event_ticker": "KXUKPARTY-29",
     "close_time": "2029-08-31T14:00:00Z",
     "parties": {
-      "labour": 40.5,
+      "labour": 41.0,
       "conservative": 22.5,
       "reform": 26.0,
       "libdem": 0.8,
       "green": 1.2
     },
-    "other_pct": 9.0,
-    "raw_sum_pct": 95.3,
+    "other_pct": 8.5,
+    "raw_sum_pct": 95.75,
     "normalized": false,
     "total_volume_contracts": 277893,
     "other_notable": {
       "restore_britain": {
         "ticker": "KXUKPARTY-29-REST",
-        "raw_pct": 3.65,
+        "raw_pct": 3.6,
         "volume_contracts": 106214,
         "pct": 3.6
       }
     },
-    "fetched_utc": "2026-12-10T00:01:26Z",
+    "fetched_utc": "2026-12-10T04:01:19Z",
     "stale": false,
     "error": null
   },
@@ -94,7 +94,7 @@
     "contract_id": "KXNEXTUKPRIMEMIN-35JAN01",
     "close_date": "2035-01-08",
     "top_candidates": [],
-    "fetched_utc": "2026-12-10T00:01:27Z",
+    "fetched_utc": "2026-12-10T04:01:20Z",
     "stale": false,
     "error": null
   },
