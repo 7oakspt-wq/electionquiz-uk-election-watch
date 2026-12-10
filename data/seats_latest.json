@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-10T16:01:26Z",
+  "updated_utc": "2026-12-10T16:09:56Z",
   "polls": {
     "source": "Wikipedia Opinion Polling (CC BY-SA 4.0)",
-    "fetched_utc": "2026-12-10T16:01:26Z",
+    "fetched_utc": "2026-12-10T16:09:56Z",
     "stale": false,
     "error": null,
     "window_days": 30,
@@ -57,20 +57,28 @@
       "ref": 20.8,
       "ld": 9.9,
       "grn": 9.5,
-      "snp": 2.6,
+      "snp": 2.7,
       "pc": 1.1,
-      "oth": 5.4
+      "oth": 5.3
     },
-    "snp_source": "national_gb_polls",
+    "snp_source": "subnational_scotland",
     "pc_source": "subnational_wales"
   },
   "subnational": {
     "scotland": {
-      "active": false,
-      "avgs": null,
-      "pollster_count": 0,
-      "window_days": 0,
-      "latest_poll_date": null
+      "active": true,
+      "avgs": {
+        "lab": 21.2,
+        "con": 12.3,
+        "ref": 16.2,
+        "ld": 7.5,
+        "grn": 7.0,
+        "snp": 31.3,
+        "oth": 4.3
+      },
+      "pollster_count": 6,
+      "window_days": 90,
+      "latest_poll_date": "2026-11-18"
     },
     "wales": {
       "active": true,
@@ -90,24 +98,24 @@
   },
   "target_by_country": {
     "england": {
-      "lab": 28.8665,
-      "con": 23.4118,
-      "ref": 21.7093,
-      "ld": 10.3488,
-      "grn": 9.9431,
+      "lab": 29.8117,
+      "con": 23.4134,
+      "ref": 21.1441,
+      "ld": 10.4078,
+      "grn": 9.8058,
       "snp": 0.0,
       "pc": 0.0,
-      "oth": 5.7205
+      "oth": 5.4173
     },
     "scotland": {
-      "lab": 30.3799,
-      "con": 12.0419,
-      "ref": 10.2723,
-      "ld": 7.9768,
-      "grn": 5.5064,
-      "snp": 31.4753,
+      "lab": 21.2425,
+      "con": 12.3246,
+      "ref": 16.2325,
+      "ld": 7.515,
+      "grn": 7.014,
+      "snp": 31.3627,
       "pc": 0.0,
-      "oth": 2.3473
+      "oth": 4.3086
     },
     "wales": {
       "lab": 20.0,
@@ -126,14 +134,14 @@
     "majority_division": 320,
     "ni_total": 18,
     "fptp_leader": "lab",
-    "fptp_leader_seats": 353,
+    "fptp_leader_seats": 337,
     "fptp_gb": {
-      "lab": 353,
-      "con": 151,
-      "ref": 35,
+      "lab": 337,
+      "con": 140,
+      "ref": 30,
       "ld": 63,
       "grn": 4,
-      "snp": 13,
+      "snp": 45,
       "pc": 7,
       "ind": 5,
       "spk": 1,
@@ -141,18 +149,18 @@
     },
     "pr_0_gb": {
       "lab": 197,
-      "con": 146,
-      "ref": 140,
-      "ld": 61,
+      "con": 144,
+      "ref": 141,
+      "ld": 62,
       "grn": 61,
       "snp": 19,
       "pc": 8
     },
     "pr_5_gb": {
-      "lab": 198,
-      "con": 146,
-      "ref": 140,
-      "ld": 60,
+      "lab": 197,
+      "con": 144,
+      "ref": 142,
+      "ld": 61,
       "grn": 61,
       "snp": 19,
       "pc": 8
