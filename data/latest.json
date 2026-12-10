@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "updated_utc": "2026-12-10T09:45:48Z",
+  "updated_utc": "2026-12-10T12:01:14Z",
   "master": {
     "code": "MURMURS",
     "label": "MURMURS",
@@ -10,14 +10,14 @@
     "active_indicators": 1
   },
   "shifts": {
-    "market_delta_7d": 8.5,
+    "market_delta_7d": 1.5,
     "tier_delta_7d": 0,
-    "divergence_alert": true
+    "divergence_alert": false
   },
   "pillars": {
     "markets": {
       "light": "amber",
-      "blended_prob_pct": 36.0,
+      "blended_prob_pct": 29.0,
       "polymarket": {
         "source": "Polymarket",
         "title": "Will the next UK election be called by June 30, 2027?",
@@ -33,16 +33,16 @@
         "title": "Will the UK announce a snap election before Jan 2, 2028?",
         "end_date": "2028-01-02",
         "days_out": 388,
-        "prob_pct": 45.0,
+        "prob_pct": 31.0,
         "volume_contracts": 1639.0
       },
       "kalshi_years": {
-        "2029": 63.5,
-        "2028": 43.5,
+        "2029": 55.5,
+        "2028": 28.5,
         "2027": 15.5,
         "2026": 2.0
       },
-      "fetched_utc": "2026-12-10T09:45:49Z",
+      "fetched_utc": "2026-12-10T12:01:16Z",
       "stale": false
     },
     "polls": {
@@ -58,24 +58,24 @@
       "poll_count": 9,
       "latest_poll_date": "2026-12-07",
       "source": "Wikimedia Commons (CC BY-SA 4.0)",
-      "fetched_utc": "2026-12-10T09:45:50Z",
+      "fetched_utc": "2026-12-10T12:01:16Z",
       "stale": false
     },
     "press": {
       "light": "green",
-      "ratio_7d_vs_30d": 0.0,
-      "articles_7d": 0,
-      "articles_30d": 4,
-      "source": "GDELT DOC 2.0 (UK Press)",
+      "ratio_7d_vs_30d": 0.32,
+      "articles_7d": 5,
+      "articles_30d": 67,
+      "source": "Google News UK RSS",
       "capped_at_amber": true,
-      "fetched_utc": "2026-12-10T09:46:08Z",
+      "fetched_utc": "2026-12-10T12:01:30Z",
       "stale": false
     },
     "parliament": {
       "light": "green",
       "status_label": "In Session",
       "detail": "Normal Commons parliamentary business",
-      "fetched_utc": "2026-12-10T09:46:09Z",
+      "fetched_utc": "2026-12-10T12:01:30Z",
       "stale": false
     }
   },
