@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-10T15:56:30Z",
+  "updated_utc": "2026-12-10T16:01:26Z",
   "polls": {
     "source": "Wikipedia Opinion Polling (CC BY-SA 4.0)",
-    "fetched_utc": "2026-12-10T15:56:30Z",
+    "fetched_utc": "2026-12-10T16:01:26Z",
     "stale": false,
     "error": null,
     "window_days": 30,
