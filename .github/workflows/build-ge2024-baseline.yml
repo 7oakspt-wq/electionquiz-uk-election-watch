@@ -1,0 +1,29 @@
+name: Build GE2024 Constituency Baseline (One-Time)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Watch Repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Generate & Verify GE2024 Baseline JSON
+        run: python3 scripts/build_ge2024_baseline.py
+
+      - name: Commit Verified GE2024 Baseline
+        run: |
+          git config user.name "ElectionQuiz Watch Bot"
+          git config user.email "info@electionquiz.co.uk"
+          git add data/ge2024_baseline.json
+          git diff --staged --quiet || (git commit -m "Add verified GE2024 650-seat constituency baseline" && git pull --rebase origin main && git push)
