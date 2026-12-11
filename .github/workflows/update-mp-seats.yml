@@ -1,0 +1,31 @@
+name: Update Check My MP & 650-Seat Index (Daily)
+
+on:
+  schedule:
+    - cron: '30 4 * * *'   # Runs automatically every day at 04:30 UTC
+  workflow_dispatch:       # Lets you trigger manually anytime
+
+permissions:
+  contents: write
+
+jobs:
+  collect-mp-seats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Watch Repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Check My MP & 650-Seat Collector
+        run: python3 scripts/mp_seats_collect.py
+
+      - name: Commit Updated MP & Constituency Feeds
+        run: |
+          git config user.name "ElectionQuiz Watch Bot"
+          git config user.email "info@electionquiz.co.uk"
+          git add data/mp_seats_index.json data/mp_interests_latest.json data/mp_summary_ssr.json data/divisions_cache.json
+          git diff --staged --quiet || (git commit -m "Update Check My MP 650-Seat Feeds ($(date -u +'%Y-%m-%d %H:%MZ'))" && git pull --rebase origin main && git push)
