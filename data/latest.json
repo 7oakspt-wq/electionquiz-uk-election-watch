@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "updated_utc": "2026-12-11T12:01:05Z",
+  "updated_utc": "2026-12-11T16:01:04Z",
   "master": {
     "code": "MURMURS",
     "label": "MURMURS",
@@ -10,22 +10,22 @@
     "active_indicators": 1
   },
   "shifts": {
-    "market_delta_7d": 1.5,
+    "market_delta_7d": 2.0,
     "tier_delta_7d": 0,
     "divergence_alert": false
   },
   "pillars": {
     "markets": {
       "light": "amber",
-      "blended_prob_pct": 29.0,
+      "blended_prob_pct": 29.5,
       "polymarket": {
         "source": "Polymarket",
         "title": "Will the next UK election be called by June 30, 2027?",
         "slug": "uk-election-called-by",
         "end_date": "2027-07-01",
         "days_out": 202,
-        "prob_pct": 27.0,
-        "volume_usd": 13538.0
+        "prob_pct": 28.0,
+        "volume_usd": 13971.0
       },
       "kalshi_snap": {
         "source": "Kalshi",
@@ -42,7 +42,7 @@
         "2027": 15.5,
         "2026": 2.0
       },
-      "fetched_utc": "2026-12-11T12:01:06Z",
+      "fetched_utc": "2026-12-11T16:01:06Z",
       "stale": false
     },
     "polls": {
@@ -58,24 +58,24 @@
       "poll_count": 7,
       "latest_poll_date": "2026-12-07",
       "source": "Wikimedia Commons (CC BY-SA 4.0)",
-      "fetched_utc": "2026-12-11T12:01:06Z",
+      "fetched_utc": "2026-12-11T16:01:06Z",
       "stale": false
     },
     "press": {
       "light": "green",
-      "ratio_7d_vs_30d": 0.33,
-      "articles_7d": 5,
+      "ratio_7d_vs_30d": 0.27,
+      "articles_7d": 4,
       "articles_30d": 64,
       "source": "Google News UK RSS",
       "capped_at_amber": true,
-      "fetched_utc": "2026-12-11T12:01:21Z",
+      "fetched_utc": "2026-12-11T16:01:23Z",
       "stale": false
     },
     "parliament": {
       "light": "green",
       "status_label": "In Session",
       "detail": "Normal Commons parliamentary business",
-      "fetched_utc": "2026-12-11T12:01:22Z",
+      "fetched_utc": "2026-12-11T16:01:24Z",
       "stale": false
     }
   },
