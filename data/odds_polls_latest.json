@@ -1,20 +1,28 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-10T20:01:17Z",
+  "updated_utc": "2026-12-11T00:01:25Z",
   "polls": {
     "parties": {
-      "labour": 28.6,
-      "conservative": 22.2,
-      "reform": 21.0,
-      "libdem": 9.7,
-      "green": 9.7
+      "labour": 29.0,
+      "conservative": 21.8,
+      "reform": 20.9,
+      "libdem": 9.4,
+      "green": 9.8
     },
-    "other_pct": 8.8,
-    "five_party_sum_pct": 91.2,
+    "other_pct": 9.1,
+    "five_party_sum_pct": 90.9,
     "pollster_count": 9,
     "window_days": 30,
-    "latest_poll_date": "2026-12-08",
+    "latest_poll_date": "2026-12-10",
     "pollsters": [
+      {
+        "name": "Find Out Now",
+        "date": "2026-12-10"
+      },
+      {
+        "name": "Survation",
+        "date": "2026-12-10"
+      },
       {
         "name": "More in Common",
         "date": "2026-12-08"
@@ -28,20 +36,12 @@
         "date": "2026-12-06"
       },
       {
-        "name": "Find Out Now",
-        "date": "2026-12-03"
-      },
-      {
         "name": "Prolific",
         "date": "2026-12-02"
       },
       {
         "name": "Deltapoll",
         "date": "2026-11-30"
-      },
-      {
-        "name": "Survation",
-        "date": "2026-11-27"
       },
       {
         "name": "BMG Research",
@@ -53,7 +53,7 @@
       }
     ],
     "source": "ElectaMeter Public API",
-    "fetched_utc": "2026-12-10T20:01:16Z",
+    "fetched_utc": "2026-12-11T00:01:25Z",
     "stale": false,
     "error": null
   },
@@ -70,18 +70,18 @@
       "green": 1.2
     },
     "other_pct": 9.0,
-    "raw_sum_pct": 95.15,
+    "raw_sum_pct": 95.1,
     "normalized": false,
     "total_volume_contracts": 277893,
     "other_notable": {
       "restore_britain": {
         "ticker": "KXUKPARTY-29-REST",
-        "raw_pct": 3.5,
+        "raw_pct": 3.45,
         "volume_contracts": 106214,
         "pct": 3.5
       }
     },
-    "fetched_utc": "2026-12-10T20:01:16Z",
+    "fetched_utc": "2026-12-11T00:01:25Z",
     "stale": false,
     "error": null
   },
@@ -94,13 +94,13 @@
     "contract_id": "KXNEXTUKPRIMEMIN-35JAN01",
     "close_date": "2035-01-08",
     "top_candidates": [],
-    "fetched_utc": "2026-12-10T20:01:17Z",
+    "fetched_utc": "2026-12-11T00:01:25Z",
     "stale": false,
     "error": null
   },
   "shifts": {
     "deltas_ready": false,
-    "days_logged": 2,
+    "days_logged": 3,
     "baseline_date": null,
     "polls_7d": {
       "labour": null,

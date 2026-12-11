@@ -1,15 +1,23 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-10T20:01:19Z",
+  "updated_utc": "2026-12-11T00:01:27Z",
   "polls": {
     "source": "Wikipedia Opinion Polling (CC BY-SA 4.0)",
-    "fetched_utc": "2026-12-10T20:01:19Z",
+    "fetched_utc": "2026-12-11T00:01:27Z",
     "stale": false,
     "error": null,
     "window_days": 30,
     "pollster_count": 10,
-    "latest_poll_date": "2026-12-08",
+    "latest_poll_date": "2026-12-10",
     "pollsters": [
+      {
+        "name": "Find Out Now",
+        "date": "2026-12-10"
+      },
+      {
+        "name": "Survation",
+        "date": "2026-12-10"
+      },
       {
         "name": "More in Common",
         "date": "2026-12-08"
@@ -23,20 +31,12 @@
         "date": "2026-12-06"
       },
       {
-        "name": "Find Out Now",
-        "date": "2026-12-03"
-      },
-      {
         "name": "Prolific",
         "date": "2026-12-02"
       },
       {
         "name": "Deltapoll",
         "date": "2026-11-30"
-      },
-      {
-        "name": "Survation",
-        "date": "2026-11-27"
       },
       {
         "name": "BMG Research",
@@ -52,14 +52,14 @@
       }
     ],
     "gb_shares": {
-      "lab": 28.6,
-      "con": 22.1,
-      "ref": 20.8,
-      "ld": 9.9,
-      "grn": 9.5,
+      "lab": 29.0,
+      "con": 21.7,
+      "ref": 20.7,
+      "ld": 9.7,
+      "grn": 9.6,
       "snp": 2.7,
       "pc": 1.1,
-      "oth": 5.3
+      "oth": 5.5
     },
     "snp_source": "subnational_scotland",
     "pc_source": "subnational_wales"
@@ -98,14 +98,14 @@
   },
   "target_by_country": {
     "england": {
-      "lab": 29.8117,
-      "con": 23.4134,
-      "ref": 21.1441,
-      "ld": 10.4078,
-      "grn": 9.8058,
+      "lab": 30.2734,
+      "con": 22.9517,
+      "ref": 21.0287,
+      "ld": 10.1769,
+      "grn": 9.9212,
       "snp": 0.0,
       "pc": 0.0,
-      "oth": 5.4173
+      "oth": 5.6481
     },
     "scotland": {
       "lab": 21.2425,
@@ -134,11 +134,11 @@
     "majority_division": 320,
     "ni_total": 18,
     "fptp_leader": "lab",
-    "fptp_leader_seats": 337,
+    "fptp_leader_seats": 346,
     "fptp_gb": {
-      "lab": 337,
-      "con": 140,
-      "ref": 30,
+      "lab": 346,
+      "con": 132,
+      "ref": 29,
       "ld": 63,
       "grn": 4,
       "snp": 45,
@@ -148,19 +148,19 @@
       "oth": 0
     },
     "pr_0_gb": {
-      "lab": 197,
-      "con": 144,
-      "ref": 141,
-      "ld": 62,
+      "lab": 200,
+      "con": 143,
+      "ref": 140,
+      "ld": 61,
       "grn": 61,
       "snp": 19,
       "pc": 8
     },
     "pr_5_gb": {
-      "lab": 197,
-      "con": 144,
-      "ref": 142,
-      "ld": 61,
+      "lab": 200,
+      "con": 143,
+      "ref": 141,
+      "ld": 60,
       "grn": 61,
       "snp": 19,
       "pc": 8
