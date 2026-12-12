@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "updated_utc": "2026-12-11T20:01:13Z",
+  "updated_utc": "2026-12-12T00:01:06Z",
   "master": {
     "code": "MURMURS",
     "label": "MURMURS",
@@ -23,7 +23,7 @@
         "title": "Will the next UK election be called by June 30, 2027?",
         "slug": "uk-election-called-by",
         "end_date": "2027-07-01",
-        "days_out": 202,
+        "days_out": 201,
         "prob_pct": 28.0,
         "volume_usd": 13971.0
       },
@@ -32,76 +32,76 @@
         "ticker": "KXSNAPUK-27JAN01-28",
         "title": "Will the UK announce a snap election before Jan 2, 2028?",
         "end_date": "2028-01-02",
-        "days_out": 387,
+        "days_out": 386,
         "prob_pct": 31.0,
         "volume_contracts": 1639.0
       },
       "kalshi_years": {
-        "2029": 55.5,
-        "2028": 28.5,
-        "2027": 15.5,
+        "2029": 56.0,
+        "2028": 29.0,
+        "2027": 16.0,
         "2026": 2.0
       },
-      "fetched_utc": "2026-12-11T20:01:14Z",
+      "fetched_utc": "2026-12-12T00:01:07Z",
       "stale": false
     },
     "polls": {
       "light": "green",
       "labour_floor": 24.0,
       "labour_ceiling": 33.0,
-      "labour_avg": 27.9,
-      "con_avg": 22.1,
-      "reform_avg": 21.3,
+      "labour_avg": 27.8,
+      "con_avg": 22.2,
+      "reform_avg": 21.0,
       "runner_up_name": "Conservative",
-      "runner_up_avg": 22.1,
-      "labour_lead": 5.8,
-      "poll_count": 7,
+      "runner_up_avg": 22.2,
+      "labour_lead": 5.6,
+      "poll_count": 6,
       "latest_poll_date": "2026-12-07",
       "source": "Wikimedia Commons (CC BY-SA 4.0)",
-      "fetched_utc": "2026-12-11T20:01:14Z",
+      "fetched_utc": "2026-12-12T00:01:07Z",
       "stale": false
     },
     "press": {
       "light": "green",
-      "ratio_7d_vs_30d": 0.21,
-      "articles_7d": 3,
-      "articles_30d": 62,
-      "source": "Google News UK RSS",
+      "ratio_7d_vs_30d": 0.0,
+      "articles_7d": 0,
+      "articles_30d": 4,
+      "source": "GDELT DOC 2.0 (UK Press)",
       "capped_at_amber": true,
-      "fetched_utc": "2026-12-11T20:01:29Z",
+      "fetched_utc": "2026-12-12T00:01:26Z",
       "stale": false
     },
     "parliament": {
       "light": "green",
       "status_label": "In Session",
       "detail": "Normal Commons parliamentary business",
-      "fetched_utc": "2026-12-11T20:01:30Z",
+      "fetched_utc": "2026-12-12T00:01:26Z",
       "stale": false
     }
   },
   "statutory": {
     "statutory_deadline": "2029-08-15",
-    "days_until_statutory_limit": 978,
+    "days_until_statutory_limit": 977,
     "windows": [
       {
         "label": "May 2027 Local Election Day",
         "polling_date": "2027-05-06",
         "dissolution_cutoff": "2027-03-31",
-        "days_to_cutoff": 110,
+        "days_to_cutoff": 109,
         "status": "OPEN"
       },
       {
         "label": "June 2027 Spring Snap Window",
         "polling_date": "2027-06-24",
         "dissolution_cutoff": "2027-05-19",
-        "days_to_cutoff": 159,
+        "days_to_cutoff": 158,
         "status": "OPEN"
       },
       {
         "label": "Statutory Legal Deadline",
         "polling_date": "2029-08-15",
         "dissolution_cutoff": "2029-07-11",
-        "days_to_cutoff": 943,
+        "days_to_cutoff": 942,
         "status": "OPEN"
       }
     ]
