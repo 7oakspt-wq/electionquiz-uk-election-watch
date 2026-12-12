@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "updated_utc": "2026-12-12T08:01:03Z",
+  "updated_utc": "2026-12-12T12:01:05Z",
   "master": {
     "code": "MURMURS",
     "label": "MURMURS",
@@ -42,7 +42,7 @@
         "2027": 16.0,
         "2026": 2.0
       },
-      "fetched_utc": "2026-12-12T08:01:04Z",
+      "fetched_utc": "2026-12-12T12:01:06Z",
       "stale": false
     },
     "polls": {
@@ -58,24 +58,24 @@
       "poll_count": 6,
       "latest_poll_date": "2026-12-07",
       "source": "Wikimedia Commons (CC BY-SA 4.0)",
-      "fetched_utc": "2026-12-12T08:01:04Z",
+      "fetched_utc": "2026-12-12T12:01:06Z",
       "stale": false
     },
     "press": {
       "light": "green",
-      "ratio_7d_vs_30d": 0.19,
-      "articles_7d": 3,
-      "articles_30d": 66,
-      "source": "Google News UK RSS",
+      "ratio_7d_vs_30d": 0.0,
+      "articles_7d": 0,
+      "articles_30d": 4,
+      "source": "GDELT DOC 2.0 (UK Press)",
       "capped_at_amber": true,
-      "fetched_utc": "2026-12-12T08:01:19Z",
+      "fetched_utc": "2026-12-12T12:01:21Z",
       "stale": false
     },
     "parliament": {
       "light": "green",
       "status_label": "In Session",
       "detail": "Normal Commons parliamentary business",
-      "fetched_utc": "2026-12-12T08:01:20Z",
+      "fetched_utc": "2026-12-12T12:01:22Z",
       "stale": false
     }
   },
