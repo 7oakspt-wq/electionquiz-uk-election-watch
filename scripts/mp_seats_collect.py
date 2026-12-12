@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """
-Election Quiz UK - Check My MP & Local Seat Forecast Collector (v1.2)
+Election Quiz UK - Check My MP & Local Seat Forecast Collector (v1.3)
 Fixes:
-  - Chorley Speaker seat (f=1, w24='spk') + accurate Speaker vote share
-  - SDLP mapped before Labour (prevents false Labour pills & false party-change flags)
+  - Excludes aggregated 'oth' leads from Watchlist & closest_by_region (clean party-vs-party cards)
+  - Ensures Biggest Flips only includes genuine flips away from both 2024 winner and sitting MP
+  - Chorley Speaker seat (f=1, w24='spk') + SDLP mapped before Labour
   - Complete NI vote totals (100% coverage) + exact official 2024 majority % & runner-up
-  - Populates Declared Interest dates across Parliament's v1 API date fields
-  - Strips inconsistent Mr/Mrs/Ms/Miss honorifics from MP display names
-  - Pre-computes closest_by_region for O(1) instant browser INP (<50ms)
-  - Consistent unrounded tie handling & honest Other/Local Ind. top-2 handling
+  - Populates Declared Interest dates & strips inconsistent Mr/Mrs/Ms/Miss honorifics
+  - Pre-computes closest_by_region for instant O(1) browser INP (<50ms)
 """
 
 import csv
@@ -37,7 +36,7 @@ INTERESTS_OUT_PATH = os.path.join(DATA_DIR, "mp_interests_latest.json")
 SUMMARY_OUT_PATH = os.path.join(DATA_DIR, "mp_summary_ssr.json")
 DIVISIONS_CACHE_PATH = os.path.join(DATA_DIR, "divisions_cache.json")
 
-USER_AGENT = "ElectionQuizUK-WatchBot/1.2 (https://electionquiz.co.uk; info@electionquiz.co.uk)"
+USER_AGENT = "ElectionQuizUK-WatchBot/1.3 (https://electionquiz.co.uk; info@electionquiz.co.uk)"
 
 GB_PARTIES = ["lab", "con", "ref", "ld", "grn", "snp", "pc", "oth"]
 NAMED_GB = ["lab", "con", "ref", "ld", "grn", "snp", "pc"]
@@ -229,7 +228,6 @@ def load_ge2024_csv():
             seat_slug = slugify(name)
 
             if ctry_idx == 3:
-                # Northern Ireland seat: capture all standing parties so votes sum to 100%
                 ni_votes = {}
                 recorded = 0
                 for col, code in [
@@ -621,7 +619,6 @@ def extract_interest_date(item):
         val = item.get(key)
         if val and isinstance(val, str) and len(val) >= 10:
             return val[:10]
-    # Fallback: check ISO date inside summary or fields if top-level keys are absent
     summary = str(item.get("summary") or "")
     m = re.search(r"(20\d{2}-\d{2}-\d{2})", summary)
     return m.group(1) if m else ""
@@ -797,7 +794,7 @@ def baxter_swing(v_seat, n_base, n_target):
 
 def project_gb_seat(seat, base_by_country, target_by_country):
     if seat["f"] == 1:
-        return {"winner": "spk", "runner": "grn", "margin_pct": 100.0, "win_pct": 100.0, "run_pct": 0.0}
+        return {"winner": "spk", "runner": "grn", "margin_pct": 100.0, "win_pct": 100.0, "run_pct": 0.0, "tie": False}
     ck = ["england", "scotland", "wales"][seat["c"]]
     nb = base_by_country[ck]
     nt = target_by_country.get(ck) or nb
@@ -837,7 +834,6 @@ def project_gb_seat(seat, base_by_country, target_by_country):
     candidates = [(p, proj[p]) for p in NAMED_GB if proj[p] > 0]
     if seat["f"] == 2 and ind_pct > 0:
         candidates.append(("ind", ind_pct))
-    # Include Other/Local Ind. in ranking if it genuinely polls strongly (avoids bar vs verdict mismatch)
     if proj["oth"] > 0:
         candidates.append(("oth", proj["oth"]))
     candidates.sort(key=lambda x: x[1], reverse=True)
@@ -873,10 +869,14 @@ def build_watchlist_and_regional(seats, regions, base_by_country, target_by_coun
         if not mp:
             continue
 
+        # Exclude seats where aggregated 'Other' sits 1st from Watchlist & regional marginals
+        if proj["winner"] == "oth":
+            continue
+
         by_region.setdefault(str(s["r"]), []).append((proj["margin_pct"], s["s"], s["n"]))
 
         is_tie = bool(proj.get("tie"))
-        is_flip = (not is_tie) and (proj["winner"] != s["w24"]) and (proj["winner"] != "oth")
+        is_flip = (not is_tie) and (proj["winner"] != mp["party"]) and (proj["winner"] != s["w24"])
         vp = vote_power_score(proj["margin_pct"])
         card = {
             "s": s["s"],
@@ -1011,7 +1011,7 @@ def main():
     )
 
     index_payload = {
-        "schema_version": "1.2",
+        "schema_version": "1.3",
         "updated_utc": updated_utc,
         "sources": {
             "ge2024": "House of Commons Library CBP-10009 (Open Parliament Licence v3.0)",
@@ -1027,7 +1027,7 @@ def main():
     }
 
     summary_payload = {
-        "schema_version": "1.2",
+        "schema_version": "1.3",
         "updated_utc": updated_utc,
         "polls_meta": {
             "pollster_count": (seats_latest.get("polls") or {}).get("pollster_count", 10),
@@ -1049,12 +1049,18 @@ def main():
     write_json_atomic(INDEX_OUT_PATH, index_payload)
     write_json_atomic(SUMMARY_OUT_PATH, summary_payload)
 
-    # Sanity assertions for Chorley & SDLP
     chorley = next((x for x in seats if x["s"] == "chorley"), None)
     belfast_s = next((x for x in seats if x["s"] == "belfast-south-and-mid-down"), None)
+    oth_wl = sum(
+        1
+        for lst in watchlist.values()
+        for item in lst
+        if item.get("projWin") == "oth"
+    )
     print(
         f"[CHECK] Chorley f={chorley['f']} w24={chorley['w24']} mp={chorley['mp']['party']} | "
-        f"Belfast South mp={belfast_s['mp']['party']} changed={belfast_s['mp']['changed']}"
+        f"Belfast South mp={belfast_s['mp']['party']} changed={belfast_s['mp']['changed']} | "
+        f"WatchlistOtherLeads={oth_wl}"
     )
     print(
         f"[WATCHLIST] BigBeasts={len(watchlist['big_beasts'])}, "
