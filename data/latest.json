@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "updated_utc": "2026-12-12T12:01:05Z",
+  "updated_utc": "2026-12-12T16:00:59Z",
   "master": {
     "code": "MURMURS",
     "label": "MURMURS",
@@ -10,21 +10,21 @@
     "active_indicators": 1
   },
   "shifts": {
-    "market_delta_7d": 2.0,
+    "market_delta_7d": 1.7,
     "tier_delta_7d": 0,
     "divergence_alert": false
   },
   "pillars": {
     "markets": {
       "light": "amber",
-      "blended_prob_pct": 29.5,
+      "blended_prob_pct": 29.2,
       "polymarket": {
         "source": "Polymarket",
         "title": "Will the next UK election be called by June 30, 2027?",
         "slug": "uk-election-called-by",
         "end_date": "2027-07-01",
         "days_out": 201,
-        "prob_pct": 28.0,
+        "prob_pct": 27.5,
         "volume_usd": 13971.0
       },
       "kalshi_snap": {
@@ -42,40 +42,40 @@
         "2027": 16.0,
         "2026": 2.0
       },
-      "fetched_utc": "2026-12-12T12:01:06Z",
+      "fetched_utc": "2026-12-12T16:01:00Z",
       "stale": false
     },
     "polls": {
       "light": "green",
       "labour_floor": 24.0,
       "labour_ceiling": 33.0,
-      "labour_avg": 27.8,
-      "con_avg": 22.2,
-      "reform_avg": 21.0,
+      "labour_avg": 28.2,
+      "con_avg": 21.9,
+      "reform_avg": 20.8,
       "runner_up_name": "Conservative",
-      "runner_up_avg": 22.2,
-      "labour_lead": 5.6,
-      "poll_count": 6,
-      "latest_poll_date": "2026-12-07",
+      "runner_up_avg": 21.9,
+      "labour_lead": 6.3,
+      "poll_count": 11,
+      "latest_poll_date": "2026-12-10",
       "source": "Wikimedia Commons (CC BY-SA 4.0)",
-      "fetched_utc": "2026-12-12T12:01:06Z",
+      "fetched_utc": "2026-12-12T16:01:00Z",
       "stale": false
     },
     "press": {
       "light": "green",
-      "ratio_7d_vs_30d": 0.0,
-      "articles_7d": 0,
-      "articles_30d": 4,
-      "source": "GDELT DOC 2.0 (UK Press)",
+      "ratio_7d_vs_30d": 0.2,
+      "articles_7d": 3,
+      "articles_30d": 65,
+      "source": "Google News UK RSS",
       "capped_at_amber": true,
-      "fetched_utc": "2026-12-12T12:01:21Z",
+      "fetched_utc": "2026-12-12T16:01:18Z",
       "stale": false
     },
     "parliament": {
       "light": "green",
       "status_label": "In Session",
       "detail": "Normal Commons parliamentary business",
-      "fetched_utc": "2026-12-12T12:01:22Z",
+      "fetched_utc": "2026-12-12T16:01:18Z",
       "stale": false
     }
   },
