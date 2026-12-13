@@ -35,6 +35,11 @@ jobs:
         continue-on-error: true
         run: python3 scripts/seats_collect.py
 
+      - name: Run UK Political Donations Collector (Weekly Guard)
+        id: donations_collector
+        continue-on-error: true
+        run: python3 scripts/donations_collect.py
+
       - name: Commit Updated JSON Feeds
         run: |
           git config user.name "ElectionQuiz Watch Bot"
@@ -43,7 +48,7 @@ jobs:
           git diff --staged --quiet || (git commit -m "Update UK Election Feeds ($(date -u +'%Y-%m-%d %H:%MZ'))" && git pull --rebase origin main && git push)
 
       - name: Report Collector Failure (After Safe Push)
-        if: steps.snap_collector.outcome == 'failure' || steps.odds_collector.outcome == 'failure' || steps.seats_collector.outcome == 'failure'
+        if: steps.snap_collector.outcome == 'failure' || steps.odds_collector.outcome == 'failure' || steps.seats_collector.outcome == 'failure' || steps.donations_collector.outcome == 'failure'
         run: |
-          echo "Collector error detected (snap=${{ steps.snap_collector.outcome }}, odds=${{ steps.odds_collector.outcome }}, seats=${{ steps.seats_collector.outcome }}). Healthy feeds were still pushed."
+          echo "Collector error detected (snap=${{ steps.snap_collector.outcome }}, odds=${{ steps.odds_collector.outcome }}, seats=${{ steps.seats_collector.outcome }}, donations=${{ steps.donations_collector.outcome }}). Healthy feeds were still pushed."
           exit 1
