@@ -1,20 +1,24 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-13T00:01:24Z",
+  "updated_utc": "2026-12-13T04:01:24Z",
   "polls": {
     "parties": {
-      "labour": 29.2,
-      "conservative": 21.5,
+      "labour": 29.1,
+      "conservative": 21.4,
       "reform": 20.7,
       "libdem": 9.4,
       "green": 9.7
     },
-    "other_pct": 9.5,
-    "five_party_sum_pct": 90.5,
+    "other_pct": 9.7,
+    "five_party_sum_pct": 90.3,
     "pollster_count": 10,
     "window_days": 30,
-    "latest_poll_date": "2026-12-10",
+    "latest_poll_date": "2026-12-11",
     "pollsters": [
+      {
+        "name": "Opinium",
+        "date": "2026-12-11"
+      },
       {
         "name": "Find Out Now",
         "date": "2026-12-10"
@@ -50,14 +54,10 @@
       {
         "name": "BMG Research",
         "date": "2026-11-26"
-      },
-      {
-        "name": "Opinium",
-        "date": "2026-11-20"
       }
     ],
     "source": "ElectaMeter Public API",
-    "fetched_utc": "2026-12-13T00:01:24Z",
+    "fetched_utc": "2026-12-13T04:01:23Z",
     "stale": false,
     "error": null
   },
@@ -76,7 +76,7 @@
     "other_pct": 9.0,
     "raw_sum_pct": 94.6,
     "normalized": false,
-    "total_volume_contracts": 277939,
+    "total_volume_contracts": 277942,
     "other_notable": {
       "restore_britain": {
         "ticker": "KXUKPARTY-29-REST",
@@ -85,7 +85,7 @@
         "pct": 3.0
       }
     },
-    "fetched_utc": "2026-12-13T00:01:24Z",
+    "fetched_utc": "2026-12-13T04:01:23Z",
     "stale": false,
     "error": null
   },
@@ -98,7 +98,7 @@
     "contract_id": "KXNEXTUKPRIMEMIN-35JAN01",
     "close_date": "2035-01-08",
     "top_candidates": [],
-    "fetched_utc": "2026-12-13T00:01:24Z",
+    "fetched_utc": "2026-12-13T04:01:24Z",
     "stale": false,
     "error": null
   },
