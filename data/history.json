@@ -51,5 +51,14 @@
     "labour_avg": 28.2,
     "labour_floor": 24.0,
     "press_ratio": 0.0
+  },
+  {
+    "date": "2026-12-13",
+    "tier_num": 2,
+    "tier_code": "MURMURS",
+    "market_prob_pct": 28.8,
+    "labour_avg": 28.2,
+    "labour_floor": 24.0,
+    "press_ratio": 0.2
   }
 ]

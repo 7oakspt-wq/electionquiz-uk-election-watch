@@ -1,15 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-12T20:50:35Z",
+  "updated_utc": "2026-12-13T00:01:26Z",
   "polls": {
     "source": "Wikipedia Opinion Polling (CC BY-SA 4.0)",
-    "fetched_utc": "2026-12-12T20:50:35Z",
+    "fetched_utc": "2026-12-13T00:01:26Z",
     "stale": false,
     "error": null,
     "window_days": 30,
     "pollster_count": 10,
-    "latest_poll_date": "2026-12-10",
+    "latest_poll_date": "2026-12-11",
     "pollsters": [
+      {
+        "name": "Opinium",
+        "date": "2026-12-11"
+      },
       {
         "name": "Find Out Now",
         "date": "2026-12-10"
@@ -45,21 +49,17 @@
       {
         "name": "BMG Research",
         "date": "2026-11-26"
-      },
-      {
-        "name": "Opinium",
-        "date": "2026-11-20"
       }
     ],
     "gb_shares": {
-      "lab": 29.2,
-      "con": 21.5,
+      "lab": 29.1,
+      "con": 21.4,
       "ref": 20.7,
       "ld": 9.4,
       "grn": 9.7,
       "snp": 2.7,
-      "pc": 1.1,
-      "oth": 5.7
+      "pc": 1.0,
+      "oth": 6.0
     },
     "snp_source": "subnational_scotland",
     "pc_source": "subnational_wales"
@@ -83,29 +83,29 @@
     "wales": {
       "active": true,
       "avgs": {
-        "lab": 20.0,
-        "con": 16.0,
-        "ref": 23.0,
-        "ld": 5.0,
-        "grn": 8.5,
-        "pc": 22.5,
-        "oth": 5.0
+        "lab": 19.7,
+        "con": 15.0,
+        "ref": 25.7,
+        "ld": 6.3,
+        "grn": 7.3,
+        "pc": 22.0,
+        "oth": 4.7
       },
-      "pollster_count": 2,
-      "window_days": 90,
+      "pollster_count": 3,
+      "window_days": 180,
       "latest_poll_date": "2026-09-30"
     }
   },
   "target_by_country": {
     "england": {
-      "lab": 30.5042,
-      "con": 22.7208,
-      "ref": 21.0287,
-      "ld": 9.8307,
-      "grn": 10.0367,
+      "lab": 30.3882,
+      "con": 22.6473,
+      "ref": 20.875,
+      "ld": 9.7547,
+      "grn": 10.0965,
       "snp": 0.0,
       "pc": 0.0,
-      "oth": 5.879
+      "oth": 6.2383
     },
     "scotland": {
       "lab": 21.2425,
@@ -118,14 +118,14 @@
       "oth": 4.3086
     },
     "wales": {
-      "lab": 20.0,
-      "con": 16.0,
-      "ref": 23.0,
-      "ld": 5.0,
-      "grn": 8.5,
+      "lab": 19.5631,
+      "con": 14.8957,
+      "ref": 25.5214,
+      "ld": 6.2562,
+      "grn": 7.2493,
       "snp": 0.0,
-      "pc": 22.5,
-      "oth": 5.0
+      "pc": 21.8471,
+      "oth": 4.6673
     }
   },
   "seats": {
@@ -134,15 +134,15 @@
     "majority_division": 320,
     "ni_total": 18,
     "fptp_leader": "lab",
-    "fptp_leader_seats": 353,
+    "fptp_leader_seats": 351,
     "fptp_gb": {
-      "lab": 353,
-      "con": 130,
-      "ref": 28,
-      "ld": 59,
+      "lab": 351,
+      "con": 128,
+      "ref": 32,
+      "ld": 60,
       "grn": 4,
       "snp": 45,
-      "pc": 7,
+      "pc": 6,
       "ind": 5,
       "spk": 1,
       "oth": 0
@@ -150,20 +150,20 @@
     "pr_0_gb": {
       "lab": 201,
       "con": 142,
-      "ref": 140,
-      "ld": 60,
-      "grn": 62,
+      "ref": 141,
+      "ld": 61,
+      "grn": 61,
       "snp": 19,
-      "pc": 8
+      "pc": 7
     },
     "pr_5_gb": {
       "lab": 201,
       "con": 142,
-      "ref": 141,
-      "ld": 59,
-      "grn": 62,
+      "ref": 142,
+      "ld": 60,
+      "grn": 61,
       "snp": 19,
-      "pc": 8
+      "pc": 7
     }
   }
 }
