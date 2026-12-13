@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-13T12:01:20Z",
+  "updated_utc": "2026-12-13T16:01:23Z",
   "polls": {
     "source": "Wikipedia Opinion Polling (CC BY-SA 4.0)",
-    "fetched_utc": "2026-12-13T12:01:20Z",
+    "fetched_utc": "2026-12-13T16:01:23Z",
     "stale": false,
     "error": null,
     "window_days": 30,
@@ -58,9 +58,9 @@
     "gb_shares": {
       "lab": 29.3,
       "con": 21.4,
-      "ref": 20.8,
+      "ref": 20.9,
       "ld": 9.3,
-      "grn": 9.8,
+      "grn": 9.7,
       "snp": 2.7,
       "pc": 1.0,
       "oth": 5.7
@@ -104,9 +104,9 @@
     "england": {
       "lab": 30.6189,
       "con": 22.6473,
-      "ref": 20.9904,
+      "ref": 21.1057,
       "ld": 9.6393,
-      "grn": 10.2118,
+      "grn": 10.0965,
       "snp": 0.0,
       "pc": 0.0,
       "oth": 5.8923
@@ -154,18 +154,18 @@
     "pr_0_gb": {
       "lab": 202,
       "con": 143,
-      "ref": 140,
+      "ref": 141,
       "ld": 59,
-      "grn": 62,
+      "grn": 61,
       "snp": 19,
       "pc": 7
     },
     "pr_5_gb": {
       "lab": 203,
       "con": 143,
-      "ref": 142,
+      "ref": 143,
       "ld": 56,
-      "grn": 62,
+      "grn": 61,
       "snp": 19,
       "pc": 7
     }

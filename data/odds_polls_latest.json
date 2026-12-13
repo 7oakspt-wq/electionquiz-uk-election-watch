@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-13T12:01:19Z",
+  "updated_utc": "2026-12-13T16:01:20Z",
   "polls": {
     "parties": {
       "labour": 29.3,
       "conservative": 21.4,
-      "reform": 20.8,
+      "reform": 20.9,
       "libdem": 9.3,
-      "green": 9.8
+      "green": 9.7
     },
     "other_pct": 9.4,
     "five_party_sum_pct": 90.6,
@@ -61,7 +61,7 @@
       }
     ],
     "source": "ElectaMeter Public API",
-    "fetched_utc": "2026-12-13T12:01:18Z",
+    "fetched_utc": "2026-12-13T16:01:19Z",
     "stale": false,
     "error": null
   },
@@ -89,7 +89,7 @@
         "pct": 3.0
       }
     },
-    "fetched_utc": "2026-12-13T12:01:18Z",
+    "fetched_utc": "2026-12-13T16:01:19Z",
     "stale": false,
     "error": null
   },
@@ -97,12 +97,12 @@
     "status": "monitoring",
     "unlocked": false,
     "threshold_usd": 20000,
-    "current_volume_usd": 3077.06,
+    "current_volume_usd": 3308.81,
     "monitored_source": "Kalshi",
     "contract_id": "KXNEXTUKPRIMEMIN-35JAN01",
     "close_date": "2035-01-08",
     "top_candidates": [],
-    "fetched_utc": "2026-12-13T12:01:19Z",
+    "fetched_utc": "2026-12-13T16:01:20Z",
     "stale": false,
     "error": null
   },
