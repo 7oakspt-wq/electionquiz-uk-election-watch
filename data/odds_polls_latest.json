@@ -1,17 +1,17 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-13T09:09:06Z",
+  "updated_utc": "2026-12-13T12:01:19Z",
   "polls": {
     "parties": {
-      "labour": 29.1,
+      "labour": 29.3,
       "conservative": 21.4,
-      "reform": 20.7,
-      "libdem": 9.4,
-      "green": 9.7
+      "reform": 20.8,
+      "libdem": 9.3,
+      "green": 9.8
     },
-    "other_pct": 9.7,
-    "five_party_sum_pct": 90.3,
-    "pollster_count": 10,
+    "other_pct": 9.4,
+    "five_party_sum_pct": 90.6,
+    "pollster_count": 11,
     "window_days": 30,
     "latest_poll_date": "2026-12-11",
     "pollsters": [
@@ -29,6 +29,10 @@
       },
       {
         "name": "Trajectory Partnership",
+        "date": "2026-12-10"
+      },
+      {
+        "name": "Ipsos",
         "date": "2026-12-10"
       },
       {
@@ -57,7 +61,7 @@
       }
     ],
     "source": "ElectaMeter Public API",
-    "fetched_utc": "2026-12-13T09:09:05Z",
+    "fetched_utc": "2026-12-13T12:01:18Z",
     "stale": false,
     "error": null
   },
@@ -85,7 +89,7 @@
         "pct": 3.0
       }
     },
-    "fetched_utc": "2026-12-13T09:09:05Z",
+    "fetched_utc": "2026-12-13T12:01:18Z",
     "stale": false,
     "error": null
   },
@@ -98,7 +102,7 @@
     "contract_id": "KXNEXTUKPRIMEMIN-35JAN01",
     "close_date": "2035-01-08",
     "top_candidates": [],
-    "fetched_utc": "2026-12-13T09:09:06Z",
+    "fetched_utc": "2026-12-13T12:01:19Z",
     "stale": false,
     "error": null
   },
