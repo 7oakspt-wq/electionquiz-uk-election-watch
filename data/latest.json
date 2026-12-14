@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "updated_utc": "2026-12-14T12:01:06Z",
+  "updated_utc": "2026-12-14T15:46:47Z",
   "master": {
     "code": "MURMURS",
     "label": "MURMURS",
@@ -37,12 +37,12 @@
         "volume_contracts": 1639.0
       },
       "kalshi_years": {
-        "2029": 55.5,
-        "2028": 28.5,
-        "2027": 15.5,
+        "2029": 56.0,
+        "2028": 29.0,
+        "2027": 16.0,
         "2026": 2.0
       },
-      "fetched_utc": "2026-12-14T12:01:07Z",
+      "fetched_utc": "2026-12-14T15:46:49Z",
       "stale": false
     },
     "polls": {
@@ -58,24 +58,24 @@
       "poll_count": 11,
       "latest_poll_date": "2026-12-10",
       "source": "Wikimedia Commons (CC BY-SA 4.0)",
-      "fetched_utc": "2026-12-14T12:01:08Z",
+      "fetched_utc": "2026-12-14T15:46:49Z",
       "stale": false
     },
     "press": {
       "light": "green",
-      "ratio_7d_vs_30d": 0.28,
-      "articles_7d": 4,
-      "articles_30d": 62,
+      "ratio_7d_vs_30d": 0.4,
+      "articles_7d": 6,
+      "articles_30d": 64,
       "source": "Google News UK RSS",
       "capped_at_amber": true,
-      "fetched_utc": "2026-12-14T12:01:24Z",
+      "fetched_utc": "2026-12-14T15:47:04Z",
       "stale": false
     },
     "parliament": {
       "light": "green",
       "status_label": "In Session",
       "detail": "Normal Commons parliamentary business",
-      "fetched_utc": "2026-12-14T12:01:24Z",
+      "fetched_utc": "2026-12-14T15:47:05Z",
       "stale": false
     }
   },
