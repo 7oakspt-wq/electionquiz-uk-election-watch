@@ -100,5 +100,22 @@
       "libdem": 0.8,
       "green": 1.2
     }
+  },
+  {
+    "date": "2026-12-15",
+    "polls": {
+      "labour": 29.3,
+      "conservative": 21.4,
+      "reform": 20.9,
+      "libdem": 9.3,
+      "green": 9.7
+    },
+    "odds": {
+      "labour": 40.5,
+      "conservative": 22.5,
+      "reform": 24.0,
+      "libdem": 0.8,
+      "green": 1.2
+    }
   }
 ]
