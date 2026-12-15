@@ -1,20 +1,24 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-15T13:20:49Z",
+  "updated_utc": "2026-12-15T16:01:28Z",
   "polls": {
     "parties": {
-      "labour": 29.3,
-      "conservative": 21.4,
-      "reform": 20.9,
-      "libdem": 9.3,
-      "green": 9.7
+      "labour": 29.4,
+      "conservative": 21.7,
+      "reform": 20.7,
+      "libdem": 9.0,
+      "green": 9.8
     },
     "other_pct": 9.4,
     "five_party_sum_pct": 90.6,
-    "pollster_count": 11,
+    "pollster_count": 12,
     "window_days": 30,
-    "latest_poll_date": "2026-12-11",
+    "latest_poll_date": "2026-12-14",
     "pollsters": [
+      {
+        "name": "YouGov",
+        "date": "2026-12-14"
+      },
       {
         "name": "Opinium",
         "date": "2026-12-11"
@@ -40,7 +44,7 @@
         "date": "2026-12-08"
       },
       {
-        "name": "YouGov",
+        "name": "Lord Ashcroft Polls",
         "date": "2026-12-07"
       },
       {
@@ -61,7 +65,7 @@
       }
     ],
     "source": "ElectaMeter Public API",
-    "fetched_utc": "2026-12-15T13:20:48Z",
+    "fetched_utc": "2026-12-15T16:01:27Z",
     "stale": false,
     "error": null
   },
@@ -78,18 +82,18 @@
       "green": 1.1
     },
     "other_pct": 11.1,
-    "raw_sum_pct": 92.05,
+    "raw_sum_pct": 92.0,
     "normalized": false,
     "total_volume_contracts": 277956,
     "other_notable": {
       "restore_britain": {
         "ticker": "KXUKPARTY-29-REST",
-        "raw_pct": 2.45,
+        "raw_pct": 2.4,
         "volume_contracts": 106214,
-        "pct": 2.5
+        "pct": 2.4
       }
     },
-    "fetched_utc": "2026-12-15T13:20:48Z",
+    "fetched_utc": "2026-12-15T16:01:27Z",
     "stale": false,
     "error": null
   },
@@ -102,7 +106,7 @@
     "contract_id": "KXNEXTUKPRIMEMIN-35JAN01",
     "close_date": "2035-01-08",
     "top_candidates": [],
-    "fetched_utc": "2026-12-15T13:20:49Z",
+    "fetched_utc": "2026-12-15T16:01:28Z",
     "stale": false,
     "error": null
   },
@@ -111,11 +115,11 @@
     "days_logged": 7,
     "baseline_date": "2026-12-09",
     "polls_7d": {
-      "labour": 0.3,
-      "conservative": -0.5,
-      "reform": -0.2,
-      "libdem": -0.5,
-      "green": 0.5
+      "labour": 0.4,
+      "conservative": -0.2,
+      "reform": -0.4,
+      "libdem": -0.8,
+      "green": 0.6
     },
     "odds_7d": {
       "labour": 0.0,
