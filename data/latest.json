@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "updated_utc": "2026-12-16T12:01:03Z",
+  "updated_utc": "2026-12-16T16:01:09Z",
   "master": {
     "code": "LOW",
     "label": "LOW",
@@ -25,7 +25,7 @@
         "end_date": "2027-07-01",
         "days_out": 197,
         "prob_pct": 26.5,
-        "volume_usd": 13986.0
+        "volume_usd": 13999.0
       },
       "kalshi_snap": {
         "source": "Kalshi",
@@ -37,12 +37,12 @@
         "volume_contracts": 0.0
       },
       "kalshi_years": {
-        "2029": 55.5,
-        "2028": 28.5,
-        "2027": 15.5,
+        "2029": 56.0,
+        "2028": 29.0,
+        "2027": 16.0,
         "2026": 2.0
       },
-      "fetched_utc": "2026-12-16T12:01:04Z",
+      "fetched_utc": "2026-12-16T16:01:12Z",
       "stale": false
     },
     "polls": {
@@ -58,7 +58,7 @@
       "poll_count": 8,
       "latest_poll_date": "2026-12-10",
       "source": "Wikimedia Commons (CC BY-SA 4.0)",
-      "fetched_utc": "2026-12-16T12:01:04Z",
+      "fetched_utc": "2026-12-16T16:01:13Z",
       "stale": false
     },
     "press": {
@@ -69,13 +69,13 @@
       "source": "Google News UK RSS",
       "capped_at_amber": true,
       "fetched_utc": "2026-12-16T12:01:19Z",
-      "stale": false
+      "stale": true
     },
     "parliament": {
       "light": "green",
       "status_label": "In Session",
       "detail": "Normal Commons parliamentary business",
-      "fetched_utc": "2026-12-16T12:01:19Z",
+      "fetched_utc": "2026-12-16T16:01:28Z",
       "stale": false
     }
   },
