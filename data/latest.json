@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "updated_utc": "2026-12-15T20:01:04Z",
+  "updated_utc": "2026-12-16T00:01:09Z",
   "master": {
     "code": "LOW",
     "label": "LOW",
@@ -10,7 +10,7 @@
     "active_indicators": 0
   },
   "shifts": {
-    "market_delta_7d": -3.8,
+    "market_delta_7d": -4.0,
     "tier_delta_7d": -1,
     "divergence_alert": false
   },
@@ -23,7 +23,7 @@
         "title": "Will the next UK election be called by June 30, 2027?",
         "slug": "uk-election-called-by",
         "end_date": "2027-07-01",
-        "days_out": 198,
+        "days_out": 197,
         "prob_pct": 26.5,
         "volume_usd": 13986.0
       },
@@ -32,33 +32,33 @@
         "ticker": "KXSNAPUK-27JAN01-27JUN30",
         "title": "Will the UK announce a snap election before Jul 1, 2027?",
         "end_date": "2027-06-30",
-        "days_out": 197,
+        "days_out": 196,
         "prob_pct": 20.0,
         "volume_contracts": 0.0
       },
       "kalshi_years": {
-        "2029": 56.0,
-        "2028": 29.0,
-        "2027": 16.0,
+        "2029": 55.5,
+        "2028": 28.5,
+        "2027": 15.5,
         "2026": 2.0
       },
-      "fetched_utc": "2026-12-15T20:01:05Z",
+      "fetched_utc": "2026-12-16T00:01:10Z",
       "stale": false
     },
     "polls": {
       "light": "green",
       "labour_floor": 24.0,
       "labour_ceiling": 31.0,
-      "labour_avg": 28.0,
-      "con_avg": 21.8,
+      "labour_avg": 27.6,
+      "con_avg": 21.6,
       "reform_avg": 20.6,
       "runner_up_name": "Conservative",
-      "runner_up_avg": 21.8,
-      "labour_lead": 6.2,
-      "poll_count": 9,
+      "runner_up_avg": 21.6,
+      "labour_lead": 6.0,
+      "poll_count": 8,
       "latest_poll_date": "2026-12-10",
       "source": "Wikimedia Commons (CC BY-SA 4.0)",
-      "fetched_utc": "2026-12-15T20:01:05Z",
+      "fetched_utc": "2026-12-16T00:01:10Z",
       "stale": false
     },
     "press": {
@@ -69,39 +69,39 @@
       "source": "Google News UK RSS",
       "capped_at_amber": true,
       "fetched_utc": "2026-12-15T20:01:23Z",
-      "stale": false
+      "stale": true
     },
     "parliament": {
       "light": "green",
       "status_label": "In Session",
       "detail": "Normal Commons parliamentary business",
-      "fetched_utc": "2026-12-15T20:01:23Z",
+      "fetched_utc": "2026-12-16T00:01:28Z",
       "stale": false
     }
   },
   "statutory": {
     "statutory_deadline": "2029-08-15",
-    "days_until_statutory_limit": 974,
+    "days_until_statutory_limit": 973,
     "windows": [
       {
         "label": "May 2027 Local Election Day",
         "polling_date": "2027-05-06",
         "dissolution_cutoff": "2027-03-31",
-        "days_to_cutoff": 106,
+        "days_to_cutoff": 105,
         "status": "OPEN"
       },
       {
         "label": "June 2027 Spring Snap Window",
         "polling_date": "2027-06-24",
         "dissolution_cutoff": "2027-05-19",
-        "days_to_cutoff": 155,
+        "days_to_cutoff": 154,
         "status": "OPEN"
       },
       {
         "label": "Statutory Legal Deadline",
         "polling_date": "2029-08-15",
         "dissolution_cutoff": "2029-07-11",
-        "days_to_cutoff": 939,
+        "days_to_cutoff": 938,
         "status": "OPEN"
       }
     ]

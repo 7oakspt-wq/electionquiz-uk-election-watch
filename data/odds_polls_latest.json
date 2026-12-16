@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-15T20:01:25Z",
+  "updated_utc": "2026-12-16T00:01:30Z",
   "polls": {
     "parties": {
       "labour": 29.4,
@@ -65,7 +65,7 @@
       }
     ],
     "source": "ElectaMeter Public API",
-    "fetched_utc": "2026-12-15T20:01:24Z",
+    "fetched_utc": "2026-12-16T00:01:29Z",
     "stale": false,
     "error": null
   },
@@ -82,18 +82,18 @@
       "green": 1.1
     },
     "other_pct": 11.1,
-    "raw_sum_pct": 91.85,
+    "raw_sum_pct": 91.8,
     "normalized": false,
     "total_volume_contracts": 277956,
     "other_notable": {
       "restore_britain": {
         "ticker": "KXUKPARTY-29-REST",
-        "raw_pct": 2.25,
+        "raw_pct": 2.2,
         "volume_contracts": 106214,
         "pct": 2.2
       }
     },
-    "fetched_utc": "2026-12-15T20:01:24Z",
+    "fetched_utc": "2026-12-16T00:01:29Z",
     "stale": false,
     "error": null
   },
@@ -106,13 +106,13 @@
     "contract_id": "KXNEXTUKPRIMEMIN-35JAN01",
     "close_date": "2035-01-08",
     "top_candidates": [],
-    "fetched_utc": "2026-12-15T20:01:25Z",
+    "fetched_utc": "2026-12-16T00:01:30Z",
     "stale": false,
     "error": null
   },
   "shifts": {
     "deltas_ready": true,
-    "days_logged": 7,
+    "days_logged": 8,
     "baseline_date": "2026-12-09",
     "polls_7d": {
       "labour": 0.4,
