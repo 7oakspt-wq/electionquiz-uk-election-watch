@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "updated_utc": "2026-12-18T00:42:40Z",
+  "updated_utc": "2026-12-18T04:01:12Z",
   "master": {
     "code": "LOW",
     "label": "LOW",
@@ -38,11 +38,11 @@
       },
       "kalshi_years": {
         "2029": 52.5,
-        "2028": 27.5,
+        "2028": 28.0,
         "2027": 20.5,
         "2026": 2.0
       },
-      "fetched_utc": "2026-12-18T00:42:41Z",
+      "fetched_utc": "2026-12-18T04:01:13Z",
       "stale": false
     },
     "polls": {
@@ -58,24 +58,24 @@
       "poll_count": 6,
       "latest_poll_date": "2026-12-10",
       "source": "Wikimedia Commons (CC BY-SA 4.0)",
-      "fetched_utc": "2026-12-18T00:42:41Z",
+      "fetched_utc": "2026-12-18T04:01:13Z",
       "stale": false
     },
     "press": {
       "light": "green",
-      "ratio_7d_vs_30d": 0.22,
-      "articles_7d": 3,
+      "ratio_7d_vs_30d": 0.3,
+      "articles_7d": 4,
       "articles_30d": 58,
       "source": "Google News UK RSS",
       "capped_at_amber": true,
-      "fetched_utc": "2026-12-18T00:42:54Z",
+      "fetched_utc": "2026-12-18T04:01:27Z",
       "stale": false
     },
     "parliament": {
       "light": "green",
       "status_label": "In Session",
       "detail": "Normal Commons parliamentary business",
-      "fetched_utc": "2026-12-18T00:42:54Z",
+      "fetched_utc": "2026-12-18T04:01:27Z",
       "stale": false
     }
   },
