@@ -1,15 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-18T16:01:30Z",
+  "updated_utc": "2026-12-18T20:01:28Z",
   "polls": {
     "source": "Wikipedia Opinion Polling (CC BY-SA 4.0)",
-    "fetched_utc": "2026-12-18T16:01:30Z",
+    "fetched_utc": "2026-12-18T20:01:28Z",
     "stale": false,
     "error": null,
     "window_days": 30,
     "pollster_count": 12,
-    "latest_poll_date": "2026-12-15",
+    "latest_poll_date": "2026-12-17",
     "pollsters": [
+      {
+        "name": "Find Out Now",
+        "date": "2026-12-17"
+      },
       {
         "name": "More in Common",
         "date": "2026-12-15"
@@ -21,10 +25,6 @@
       {
         "name": "Opinium",
         "date": "2026-12-11"
-      },
-      {
-        "name": "Find Out Now",
-        "date": "2026-12-10"
       },
       {
         "name": "Survation",
@@ -60,14 +60,14 @@
       }
     ],
     "gb_shares": {
-      "lab": 29.3,
-      "con": 21.8,
-      "ref": 20.7,
+      "lab": 29.4,
+      "con": 21.9,
+      "ref": 20.5,
       "ld": 8.9,
-      "grn": 9.8,
+      "grn": 9.7,
       "snp": 2.7,
       "pc": 1.0,
-      "oth": 5.8
+      "oth": 5.9
     },
     "snp_source": "subnational_scotland",
     "pc_source": "subnational_wales"
@@ -106,14 +106,14 @@
   },
   "target_by_country": {
     "england": {
-      "lab": 30.6205,
-      "con": 23.0955,
-      "ref": 20.902,
+      "lab": 30.7357,
+      "con": 23.2108,
+      "ref": 20.6715,
       "ld": 9.1922,
-      "grn": 10.2257,
+      "grn": 10.1104,
       "snp": 0.0,
       "pc": 0.0,
-      "oth": 5.9641
+      "oth": 6.0794
     },
     "scotland": {
       "lab": 21.0843,
@@ -156,20 +156,20 @@
       "oth": 0
     },
     "pr_0_gb": {
-      "lab": 202,
+      "lab": 203,
       "con": 146,
       "ref": 137,
       "ld": 58,
-      "grn": 62,
+      "grn": 61,
       "snp": 20,
       "pc": 7
     },
     "pr_5_gb": {
-      "lab": 202,
+      "lab": 205,
       "con": 147,
-      "ref": 139,
+      "ref": 137,
       "ld": 55,
-      "grn": 62,
+      "grn": 61,
       "snp": 20,
       "pc": 7
     }
