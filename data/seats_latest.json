@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-18T08:01:33Z",
+  "updated_utc": "2026-12-18T12:01:40Z",
   "polls": {
     "source": "Wikipedia Opinion Polling (CC BY-SA 4.0)",
-    "fetched_utc": "2026-12-18T08:01:33Z",
+    "fetched_utc": "2026-12-18T12:01:40Z",
     "stale": false,
     "error": null,
     "window_days": 30,
@@ -76,17 +76,17 @@
     "scotland": {
       "active": true,
       "avgs": {
-        "lab": 21.2,
+        "lab": 21.0,
         "con": 12.3,
-        "ref": 16.2,
-        "ld": 7.5,
-        "grn": 7.0,
-        "snp": 31.3,
-        "oth": 4.3
+        "ref": 15.8,
+        "ld": 7.3,
+        "grn": 6.8,
+        "snp": 31.7,
+        "oth": 4.7
       },
       "pollster_count": 6,
       "window_days": 90,
-      "latest_poll_date": "2026-11-18"
+      "latest_poll_date": "2026-12-11"
     },
     "wales": {
       "active": true,
@@ -106,24 +106,24 @@
   },
   "target_by_country": {
     "england": {
-      "lab": 30.6189,
-      "con": 23.1086,
-      "ref": 20.875,
-      "ld": 9.178,
-      "grn": 10.2118,
+      "lab": 30.6205,
+      "con": 23.0955,
+      "ref": 20.902,
+      "ld": 9.1922,
+      "grn": 10.2257,
       "snp": 0.0,
       "pc": 0.0,
-      "oth": 6.0076
+      "oth": 5.9641
     },
     "scotland": {
-      "lab": 21.2425,
-      "con": 12.3246,
-      "ref": 16.2325,
-      "ld": 7.515,
-      "grn": 7.014,
-      "snp": 31.3627,
+      "lab": 21.0843,
+      "con": 12.3494,
+      "ref": 15.8635,
+      "ld": 7.3293,
+      "grn": 6.8273,
+      "snp": 31.8273,
       "pc": 0.0,
-      "oth": 4.3086
+      "oth": 4.7189
     },
     "wales": {
       "lab": 19.5631,
@@ -158,19 +158,19 @@
     "pr_0_gb": {
       "lab": 202,
       "con": 146,
-      "ref": 138,
+      "ref": 137,
       "ld": 58,
       "grn": 62,
-      "snp": 19,
+      "snp": 20,
       "pc": 7
     },
     "pr_5_gb": {
       "lab": 202,
       "con": 147,
-      "ref": 140,
+      "ref": 139,
       "ld": 55,
       "grn": 62,
-      "snp": 19,
+      "snp": 20,
       "pc": 7
     }
   }
