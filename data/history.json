@@ -105,5 +105,14 @@
     "labour_avg": 28.2,
     "labour_floor": 26.0,
     "press_ratio": 0.37
+  },
+  {
+    "date": "2026-12-19",
+    "tier_num": 1,
+    "tier_code": "LOW",
+    "market_prob_pct": 21.2,
+    "labour_avg": 28.2,
+    "labour_floor": 26.0,
+    "press_ratio": 0.0
   }
 ]
