@@ -1,20 +1,24 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-22T12:46:32Z",
+  "updated_utc": "2026-12-22T16:01:31Z",
   "polls": {
     "parties": {
-      "labour": 29.4,
-      "conservative": 21.9,
-      "reform": 20.5,
-      "libdem": 8.9,
+      "labour": 29.2,
+      "conservative": 22.0,
+      "reform": 20.6,
+      "libdem": 9.0,
       "green": 9.7
     },
-    "other_pct": 9.6,
-    "five_party_sum_pct": 90.4,
-    "pollster_count": 12,
+    "other_pct": 9.5,
+    "five_party_sum_pct": 90.5,
+    "pollster_count": 11,
     "window_days": 30,
-    "latest_poll_date": "2026-12-17",
+    "latest_poll_date": "2026-12-21",
     "pollsters": [
+      {
+        "name": "YouGov",
+        "date": "2026-12-21"
+      },
       {
         "name": "Find Out Now",
         "date": "2026-12-17"
@@ -22,10 +26,6 @@
       {
         "name": "More in Common",
         "date": "2026-12-15"
-      },
-      {
-        "name": "YouGov",
-        "date": "2026-12-14"
       },
       {
         "name": "Opinium",
@@ -58,14 +58,10 @@
       {
         "name": "Deltapoll",
         "date": "2026-11-30"
-      },
-      {
-        "name": "BMG Research",
-        "date": "2026-11-26"
       }
     ],
     "source": "ElectaMeter Public API",
-    "fetched_utc": "2026-12-22T12:46:31Z",
+    "fetched_utc": "2026-12-22T16:01:30Z",
     "stale": false,
     "error": null
   },
@@ -93,7 +89,7 @@
         "pct": 1.9
       }
     },
-    "fetched_utc": "2026-12-22T12:46:31Z",
+    "fetched_utc": "2026-12-22T16:01:30Z",
     "stale": false,
     "error": null
   },
@@ -106,7 +102,7 @@
     "contract_id": "KXNEXTUKPRIMEMIN-35JAN01",
     "close_date": "2035-01-08",
     "top_candidates": [],
-    "fetched_utc": "2026-12-22T12:46:32Z",
+    "fetched_utc": "2026-12-22T16:01:31Z",
     "stale": false,
     "error": null
   },
@@ -115,10 +111,10 @@
     "days_logged": 14,
     "baseline_date": "2026-12-15",
     "polls_7d": {
-      "labour": 0.0,
-      "conservative": 0.2,
-      "reform": -0.2,
-      "libdem": -0.1,
+      "labour": -0.2,
+      "conservative": 0.3,
+      "reform": -0.1,
+      "libdem": 0.0,
       "green": -0.1
     },
     "odds_7d": {

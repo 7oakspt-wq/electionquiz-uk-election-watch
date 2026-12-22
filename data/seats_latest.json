@@ -1,15 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-22T12:46:34Z",
+  "updated_utc": "2026-12-22T16:01:33Z",
   "polls": {
     "source": "Wikipedia Opinion Polling (CC BY-SA 4.0)",
-    "fetched_utc": "2026-12-22T12:46:34Z",
+    "fetched_utc": "2026-12-22T16:01:33Z",
     "stale": false,
     "error": null,
     "window_days": 30,
     "pollster_count": 12,
-    "latest_poll_date": "2026-12-17",
+    "latest_poll_date": "2026-12-21",
     "pollsters": [
+      {
+        "name": "YouGov",
+        "date": "2026-12-21"
+      },
       {
         "name": "Find Out Now",
         "date": "2026-12-17"
@@ -17,10 +21,6 @@
       {
         "name": "More in Common",
         "date": "2026-12-15"
-      },
-      {
-        "name": "YouGov",
-        "date": "2026-12-14"
       },
       {
         "name": "Opinium",
@@ -61,13 +61,13 @@
     ],
     "gb_shares": {
       "lab": 29.4,
-      "con": 21.9,
-      "ref": 20.5,
+      "con": 22.0,
+      "ref": 20.6,
       "ld": 8.9,
       "grn": 9.7,
       "snp": 2.7,
       "pc": 1.0,
-      "oth": 5.9
+      "oth": 5.7
     },
     "snp_source": "subnational_scotland",
     "pc_source": "subnational_wales"
@@ -107,13 +107,13 @@
   "target_by_country": {
     "england": {
       "lab": 30.7357,
-      "con": 23.2108,
-      "ref": 20.6715,
+      "con": 23.326,
+      "ref": 20.7868,
       "ld": 9.1922,
       "grn": 10.1104,
       "snp": 0.0,
       "pc": 0.0,
-      "oth": 6.0794
+      "oth": 5.8489
     },
     "scotland": {
       "lab": 21.0843,
@@ -142,12 +142,12 @@
     "majority_division": 320,
     "ni_total": 18,
     "fptp_leader": "lab",
-    "fptp_leader_seats": 347,
+    "fptp_leader_seats": 345,
     "fptp_gb": {
-      "lab": 347,
-      "con": 138,
+      "lab": 345,
+      "con": 141,
       "ref": 31,
-      "ld": 55,
+      "ld": 54,
       "grn": 4,
       "snp": 45,
       "pc": 6,
@@ -165,9 +165,9 @@
       "pc": 7
     },
     "pr_5_gb": {
-      "lab": 205,
+      "lab": 204,
       "con": 147,
-      "ref": 137,
+      "ref": 138,
       "ld": 55,
       "grn": 61,
       "snp": 20,
