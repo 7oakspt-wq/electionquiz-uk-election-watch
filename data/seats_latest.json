@@ -1,15 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-22T16:01:33Z",
+  "updated_utc": "2026-12-22T19:56:45Z",
   "polls": {
     "source": "Wikipedia Opinion Polling (CC BY-SA 4.0)",
-    "fetched_utc": "2026-12-22T16:01:33Z",
+    "fetched_utc": "2026-12-22T19:56:45Z",
     "stale": false,
     "error": null,
     "window_days": 30,
     "pollster_count": 12,
-    "latest_poll_date": "2026-12-21",
+    "latest_poll_date": "2026-12-22",
     "pollsters": [
+      {
+        "name": "Survation",
+        "date": "2026-12-22"
+      },
       {
         "name": "YouGov",
         "date": "2026-12-21"
@@ -25,10 +29,6 @@
       {
         "name": "Opinium",
         "date": "2026-12-11"
-      },
-      {
-        "name": "Survation",
-        "date": "2026-12-10"
       },
       {
         "name": "Ipsos",
@@ -60,14 +60,14 @@
       }
     ],
     "gb_shares": {
-      "lab": 29.4,
-      "con": 22.0,
-      "ref": 20.6,
-      "ld": 8.9,
+      "lab": 29.3,
+      "con": 22.1,
+      "ref": 20.5,
+      "ld": 9.1,
       "grn": 9.7,
       "snp": 2.7,
       "pc": 1.0,
-      "oth": 5.7
+      "oth": 5.6
     },
     "snp_source": "subnational_scotland",
     "pc_source": "subnational_wales"
@@ -106,14 +106,14 @@
   },
   "target_by_country": {
     "england": {
-      "lab": 30.7357,
-      "con": 23.326,
-      "ref": 20.7868,
-      "ld": 9.1922,
+      "lab": 30.6205,
+      "con": 23.4413,
+      "ref": 20.6715,
+      "ld": 9.4228,
       "grn": 10.1104,
       "snp": 0.0,
       "pc": 0.0,
-      "oth": 5.8489
+      "oth": 5.7336
     },
     "scotland": {
       "lab": 21.0843,
@@ -142,12 +142,12 @@
     "majority_division": 320,
     "ni_total": 18,
     "fptp_leader": "lab",
-    "fptp_leader_seats": 345,
+    "fptp_leader_seats": 343,
     "fptp_gb": {
-      "lab": 345,
+      "lab": 343,
       "con": 141,
-      "ref": 31,
-      "ld": 54,
+      "ref": 30,
+      "ld": 57,
       "grn": 4,
       "snp": 45,
       "pc": 6,
@@ -156,20 +156,20 @@
       "oth": 0
     },
     "pr_0_gb": {
-      "lab": 203,
+      "lab": 202,
       "con": 146,
       "ref": 137,
       "ld": 58,
-      "grn": 61,
+      "grn": 62,
       "snp": 20,
       "pc": 7
     },
     "pr_5_gb": {
       "lab": 204,
       "con": 147,
-      "ref": 138,
+      "ref": 137,
       "ld": 55,
-      "grn": 61,
+      "grn": 62,
       "snp": 20,
       "pc": 7
     }

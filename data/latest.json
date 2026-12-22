@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "updated_utc": "2026-12-22T16:01:11Z",
+  "updated_utc": "2026-12-22T19:56:28Z",
   "master": {
     "code": "LOW",
     "label": "LOW",
@@ -10,21 +10,21 @@
     "active_indicators": 0
   },
   "shifts": {
-    "market_delta_7d": -0.7,
+    "market_delta_7d": -1.4,
     "tier_delta_7d": 0,
     "divergence_alert": false
   },
   "pillars": {
     "markets": {
       "light": "green",
-      "blended_prob_pct": 22.5,
+      "blended_prob_pct": 21.8,
       "polymarket": {
         "source": "Polymarket",
         "title": "Will the next UK election be called by June 30, 2027?",
         "slug": "uk-election-called-by",
         "end_date": "2027-07-01",
         "days_out": 191,
-        "prob_pct": 29.0,
+        "prob_pct": 27.5,
         "volume_usd": 14031.0
       },
       "kalshi_snap": {
@@ -42,7 +42,7 @@
         "2027": 23.0,
         "2026": 2.0
       },
-      "fetched_utc": "2026-12-22T16:01:12Z",
+      "fetched_utc": "2026-12-22T19:56:29Z",
       "stale": false
     },
     "polls": {
@@ -58,24 +58,24 @@
       "poll_count": 6,
       "latest_poll_date": "2026-12-10",
       "source": "Wikimedia Commons (CC BY-SA 4.0)",
-      "fetched_utc": "2026-12-22T16:01:12Z",
+      "fetched_utc": "2026-12-22T19:56:29Z",
       "stale": false
     },
     "press": {
       "light": "green",
-      "ratio_7d_vs_30d": 0.0,
-      "articles_7d": 0,
-      "articles_30d": 3,
-      "source": "GDELT DOC 2.0 (UK Press)",
+      "ratio_7d_vs_30d": 0.56,
+      "articles_7d": 7,
+      "articles_30d": 54,
+      "source": "Google News UK RSS",
       "capped_at_amber": true,
-      "fetched_utc": "2026-12-22T16:01:28Z",
+      "fetched_utc": "2026-12-22T19:56:41Z",
       "stale": false
     },
     "parliament": {
       "light": "green",
       "status_label": "In Session",
       "detail": "Normal Commons parliamentary business",
-      "fetched_utc": "2026-12-22T16:01:29Z",
+      "fetched_utc": "2026-12-22T19:56:41Z",
       "stale": false
     }
   },
