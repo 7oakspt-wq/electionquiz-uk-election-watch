@@ -1,20 +1,24 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-22T19:56:43Z",
+  "updated_utc": "2026-12-22T20:01:29Z",
   "polls": {
     "parties": {
-      "labour": 29.2,
-      "conservative": 22.0,
-      "reform": 20.6,
-      "libdem": 9.0,
+      "labour": 29.1,
+      "conservative": 22.1,
+      "reform": 20.5,
+      "libdem": 9.2,
       "green": 9.7
     },
-    "other_pct": 9.5,
-    "five_party_sum_pct": 90.5,
+    "other_pct": 9.4,
+    "five_party_sum_pct": 90.6,
     "pollster_count": 11,
     "window_days": 30,
-    "latest_poll_date": "2026-12-21",
+    "latest_poll_date": "2026-12-22",
     "pollsters": [
+      {
+        "name": "Survation",
+        "date": "2026-12-22"
+      },
       {
         "name": "YouGov",
         "date": "2026-12-21"
@@ -30,10 +34,6 @@
       {
         "name": "Opinium",
         "date": "2026-12-11"
-      },
-      {
-        "name": "Survation",
-        "date": "2026-12-10"
       },
       {
         "name": "Trajectory Partnership",
@@ -61,7 +61,7 @@
       }
     ],
     "source": "ElectaMeter Public API",
-    "fetched_utc": "2026-12-22T19:56:42Z",
+    "fetched_utc": "2026-12-22T20:01:29Z",
     "stale": false,
     "error": null
   },
@@ -89,7 +89,7 @@
         "pct": 1.9
       }
     },
-    "fetched_utc": "2026-12-22T19:56:42Z",
+    "fetched_utc": "2026-12-22T20:01:29Z",
     "stale": false,
     "error": null
   },
@@ -102,7 +102,7 @@
     "contract_id": "KXNEXTUKPRIMEMIN-35JAN01",
     "close_date": "2035-01-08",
     "top_candidates": [],
-    "fetched_utc": "2026-12-22T19:56:43Z",
+    "fetched_utc": "2026-12-22T20:01:29Z",
     "stale": false,
     "error": null
   },
@@ -111,10 +111,10 @@
     "days_logged": 14,
     "baseline_date": "2026-12-15",
     "polls_7d": {
-      "labour": -0.2,
-      "conservative": 0.3,
-      "reform": -0.1,
-      "libdem": 0.0,
+      "labour": -0.3,
+      "conservative": 0.4,
+      "reform": -0.2,
+      "libdem": 0.2,
       "green": -0.1
     },
     "odds_7d": {
