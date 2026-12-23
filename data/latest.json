@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "updated_utc": "2026-12-22T20:01:06Z",
+  "updated_utc": "2026-12-23T00:01:14Z",
   "master": {
     "code": "LOW",
     "label": "LOW",
@@ -10,21 +10,21 @@
     "active_indicators": 0
   },
   "shifts": {
-    "market_delta_7d": -1.4,
+    "market_delta_7d": 0.6,
     "tier_delta_7d": 0,
     "divergence_alert": false
   },
   "pillars": {
     "markets": {
       "light": "green",
-      "blended_prob_pct": 21.8,
+      "blended_prob_pct": 23.8,
       "polymarket": {
         "source": "Polymarket",
         "title": "Will the next UK election be called by June 30, 2027?",
         "slug": "uk-election-called-by",
         "end_date": "2027-07-01",
-        "days_out": 191,
-        "prob_pct": 27.5,
+        "days_out": 190,
+        "prob_pct": 31.5,
         "volume_usd": 14031.0
       },
       "kalshi_snap": {
@@ -32,7 +32,7 @@
         "ticker": "KXSNAPUK-27JAN01-27JUN30",
         "title": "Will the UK announce a snap election before Jul 1, 2027?",
         "end_date": "2027-06-30",
-        "days_out": 190,
+        "days_out": 189,
         "prob_pct": 16.0,
         "volume_contracts": 0.0
       },
@@ -42,7 +42,7 @@
         "2027": 23.0,
         "2026": 2.0
       },
-      "fetched_utc": "2026-12-22T20:01:08Z",
+      "fetched_utc": "2026-12-23T00:01:15Z",
       "stale": false
     },
     "polls": {
@@ -58,7 +58,7 @@
       "poll_count": 6,
       "latest_poll_date": "2026-12-10",
       "source": "Wikimedia Commons (CC BY-SA 4.0)",
-      "fetched_utc": "2026-12-22T20:01:08Z",
+      "fetched_utc": "2026-12-23T00:01:15Z",
       "stale": false
     },
     "press": {
@@ -68,40 +68,40 @@
       "articles_30d": 54,
       "source": "Google News UK RSS",
       "capped_at_amber": true,
-      "fetched_utc": "2026-12-22T19:56:41Z",
-      "stale": true
+      "fetched_utc": "2026-12-23T00:01:33Z",
+      "stale": false
     },
     "parliament": {
       "light": "green",
       "status_label": "In Session",
       "detail": "Normal Commons parliamentary business",
-      "fetched_utc": "2026-12-22T20:01:28Z",
+      "fetched_utc": "2026-12-23T00:01:34Z",
       "stale": false
     }
   },
   "statutory": {
     "statutory_deadline": "2029-08-15",
-    "days_until_statutory_limit": 967,
+    "days_until_statutory_limit": 966,
     "windows": [
       {
         "label": "May 2027 Local Election Day",
         "polling_date": "2027-05-06",
         "dissolution_cutoff": "2027-03-31",
-        "days_to_cutoff": 99,
+        "days_to_cutoff": 98,
         "status": "OPEN"
       },
       {
         "label": "June 2027 Spring Snap Window",
         "polling_date": "2027-06-24",
         "dissolution_cutoff": "2027-05-19",
-        "days_to_cutoff": 148,
+        "days_to_cutoff": 147,
         "status": "OPEN"
       },
       {
         "label": "Statutory Legal Deadline",
         "polling_date": "2029-08-15",
         "dissolution_cutoff": "2029-07-11",
-        "days_to_cutoff": 932,
+        "days_to_cutoff": 931,
         "status": "OPEN"
       }
     ]
