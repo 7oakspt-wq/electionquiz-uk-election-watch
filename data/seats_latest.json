@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-23T16:01:30Z",
+  "updated_utc": "2026-12-23T19:37:51Z",
   "polls": {
     "source": "Wikipedia Opinion Polling (CC BY-SA 4.0)",
-    "fetched_utc": "2026-12-23T16:01:30Z",
+    "fetched_utc": "2026-12-23T19:37:51Z",
     "stale": false,
     "error": null,
     "window_days": 30,
@@ -19,12 +19,12 @@
         "date": "2026-12-21"
       },
       {
-        "name": "Find Out Now",
-        "date": "2026-12-17"
+        "name": "More in Common",
+        "date": "2026-12-21"
       },
       {
-        "name": "More in Common",
-        "date": "2026-12-15"
+        "name": "Find Out Now",
+        "date": "2026-12-17"
       },
       {
         "name": "Opinium",
@@ -60,14 +60,14 @@
       }
     ],
     "gb_shares": {
-      "lab": 29.3,
-      "con": 22.1,
-      "ref": 20.5,
-      "ld": 9.1,
+      "lab": 29.6,
+      "con": 21.9,
+      "ref": 20.6,
+      "ld": 9.2,
       "grn": 9.7,
       "snp": 2.7,
       "pc": 1.0,
-      "oth": 5.6
+      "oth": 5.3
     },
     "snp_source": "subnational_scotland",
     "pc_source": "subnational_wales"
@@ -106,14 +106,14 @@
   },
   "target_by_country": {
     "england": {
-      "lab": 30.6205,
-      "con": 23.4413,
-      "ref": 20.6715,
-      "ld": 9.4228,
+      "lab": 30.9663,
+      "con": 23.2108,
+      "ref": 20.7868,
+      "ld": 9.538,
       "grn": 10.1104,
       "snp": 0.0,
       "pc": 0.0,
-      "oth": 5.7336
+      "oth": 5.3878
     },
     "scotland": {
       "lab": 21.0843,
@@ -142,12 +142,12 @@
     "majority_division": 320,
     "ni_total": 18,
     "fptp_leader": "lab",
-    "fptp_leader_seats": 343,
+    "fptp_leader_seats": 351,
     "fptp_gb": {
-      "lab": 343,
-      "con": 141,
+      "lab": 351,
+      "con": 132,
       "ref": 30,
-      "ld": 57,
+      "ld": 58,
       "grn": 4,
       "snp": 45,
       "pc": 6,
@@ -156,20 +156,20 @@
       "oth": 0
     },
     "pr_0_gb": {
-      "lab": 202,
+      "lab": 203,
       "con": 146,
       "ref": 137,
       "ld": 58,
-      "grn": 62,
+      "grn": 61,
       "snp": 20,
       "pc": 7
     },
     "pr_5_gb": {
-      "lab": 204,
+      "lab": 205,
       "con": 147,
       "ref": 137,
       "ld": 55,
-      "grn": 62,
+      "grn": 61,
       "snp": 20,
       "pc": 7
     }
