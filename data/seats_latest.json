@@ -1,15 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-24T12:34:04Z",
+  "updated_utc": "2026-12-24T16:01:28Z",
   "polls": {
     "source": "Wikipedia Opinion Polling (CC BY-SA 4.0)",
-    "fetched_utc": "2026-12-24T12:34:04Z",
+    "fetched_utc": "2026-12-24T16:01:28Z",
     "stale": false,
     "error": null,
     "window_days": 30,
     "pollster_count": 12,
-    "latest_poll_date": "2026-12-22",
+    "latest_poll_date": "2026-12-23",
     "pollsters": [
+      {
+        "name": "Find Out Now",
+        "date": "2026-12-23"
+      },
       {
         "name": "Survation",
         "date": "2026-12-22"
@@ -21,10 +25,6 @@
       {
         "name": "More in Common",
         "date": "2026-12-21"
-      },
-      {
-        "name": "Find Out Now",
-        "date": "2026-12-17"
       },
       {
         "name": "Opinium",
@@ -61,13 +61,13 @@
     ],
     "gb_shares": {
       "lab": 29.6,
-      "con": 21.9,
-      "ref": 20.6,
+      "con": 21.8,
+      "ref": 20.8,
       "ld": 9.2,
       "grn": 9.7,
       "snp": 2.7,
       "pc": 1.0,
-      "oth": 5.3
+      "oth": 5.2
     },
     "snp_source": "subnational_scotland",
     "pc_source": "subnational_wales"
@@ -107,13 +107,13 @@
   "target_by_country": {
     "england": {
       "lab": 30.9663,
-      "con": 23.2108,
-      "ref": 20.7868,
+      "con": 23.0955,
+      "ref": 21.0173,
       "ld": 9.538,
       "grn": 10.1104,
       "snp": 0.0,
       "pc": 0.0,
-      "oth": 5.3878
+      "oth": 5.2725
     },
     "scotland": {
       "lab": 21.0843,
@@ -145,9 +145,9 @@
     "fptp_leader_seats": 351,
     "fptp_gb": {
       "lab": 351,
-      "con": 132,
-      "ref": 30,
-      "ld": 58,
+      "con": 129,
+      "ref": 32,
+      "ld": 59,
       "grn": 4,
       "snp": 45,
       "pc": 6,
@@ -157,17 +157,17 @@
     },
     "pr_0_gb": {
       "lab": 203,
-      "con": 146,
-      "ref": 137,
+      "con": 145,
+      "ref": 138,
       "ld": 58,
       "grn": 61,
       "snp": 20,
       "pc": 7
     },
     "pr_5_gb": {
-      "lab": 205,
-      "con": 147,
-      "ref": 137,
+      "lab": 204,
+      "con": 146,
+      "ref": 139,
       "ld": 55,
       "grn": 61,
       "snp": 20,

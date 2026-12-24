@@ -1,20 +1,24 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-24T12:34:02Z",
+  "updated_utc": "2026-12-24T16:01:26Z",
   "polls": {
     "parties": {
       "labour": 29.4,
-      "conservative": 21.9,
-      "reform": 20.6,
+      "conservative": 21.7,
+      "reform": 20.9,
       "libdem": 9.3,
       "green": 9.7
     },
-    "other_pct": 9.1,
-    "five_party_sum_pct": 90.9,
+    "other_pct": 9.0,
+    "five_party_sum_pct": 91.0,
     "pollster_count": 11,
     "window_days": 30,
-    "latest_poll_date": "2026-12-22",
+    "latest_poll_date": "2026-12-23",
     "pollsters": [
+      {
+        "name": "Find Out Now",
+        "date": "2026-12-23"
+      },
       {
         "name": "Survation",
         "date": "2026-12-22"
@@ -26,10 +30,6 @@
       {
         "name": "More in Common",
         "date": "2026-12-21"
-      },
-      {
-        "name": "Find Out Now",
-        "date": "2026-12-17"
       },
       {
         "name": "Opinium",
@@ -61,7 +61,7 @@
       }
     ],
     "source": "ElectaMeter Public API",
-    "fetched_utc": "2026-12-24T12:34:00Z",
+    "fetched_utc": "2026-12-24T16:01:24Z",
     "stale": false,
     "error": null
   },
@@ -89,7 +89,7 @@
         "pct": 1.9
       }
     },
-    "fetched_utc": "2026-12-24T12:34:01Z",
+    "fetched_utc": "2026-12-24T16:01:25Z",
     "stale": false,
     "error": null
   },
@@ -102,7 +102,7 @@
     "contract_id": "KXNEXTUKPRIMEMIN-35JAN01",
     "close_date": "2035-01-08",
     "top_candidates": [],
-    "fetched_utc": "2026-12-24T12:34:02Z",
+    "fetched_utc": "2026-12-24T16:01:26Z",
     "stale": false,
     "error": null
   },
@@ -112,8 +112,8 @@
     "baseline_date": "2026-12-17",
     "polls_7d": {
       "labour": 0.1,
-      "conservative": 0.1,
-      "reform": -0.1,
+      "conservative": -0.1,
+      "reform": 0.2,
       "libdem": 0.4,
       "green": -0.1
     },
