@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "updated_utc": "2026-12-23T20:01:07Z",
+  "updated_utc": "2026-12-24T00:01:29Z",
   "master": {
     "code": "LOW",
     "label": "LOW",
@@ -10,7 +10,7 @@
     "active_indicators": 0
   },
   "shifts": {
-    "market_delta_7d": -2.4,
+    "market_delta_7d": -2.7,
     "tier_delta_7d": 0,
     "divergence_alert": false
   },
@@ -23,7 +23,7 @@
         "title": "Will the next UK election be called by June 30, 2027?",
         "slug": "uk-election-called-by",
         "end_date": "2027-07-01",
-        "days_out": 190,
+        "days_out": 189,
         "prob_pct": 25.5,
         "volume_usd": 14038.0
       },
@@ -32,17 +32,17 @@
         "ticker": "KXSNAPUK-27JAN01-27JUN30",
         "title": "Will the UK announce a snap election before Jul 1, 2027?",
         "end_date": "2027-06-30",
-        "days_out": 189,
+        "days_out": 188,
         "prob_pct": 16.0,
         "volume_contracts": 0.0
       },
       "kalshi_years": {
-        "2029": 52.0,
-        "2028": 28.0,
-        "2027": 23.0,
+        "2029": 51.5,
+        "2028": 27.5,
+        "2027": 22.5,
         "2026": 2.0
       },
-      "fetched_utc": "2026-12-23T20:01:09Z",
+      "fetched_utc": "2026-12-24T00:01:30Z",
       "stale": false
     },
     "polls": {
@@ -58,50 +58,50 @@
       "poll_count": 6,
       "latest_poll_date": "2026-12-10",
       "source": "Wikimedia Commons (CC BY-SA 4.0)",
-      "fetched_utc": "2026-12-23T20:01:09Z",
+      "fetched_utc": "2026-12-24T00:01:30Z",
       "stale": false
     },
     "press": {
       "light": "green",
-      "ratio_7d_vs_30d": 0.49,
-      "articles_7d": 6,
+      "ratio_7d_vs_30d": 0.57,
+      "articles_7d": 7,
       "articles_30d": 53,
       "source": "Google News UK RSS",
       "capped_at_amber": true,
-      "fetched_utc": "2026-12-23T20:01:27Z",
+      "fetched_utc": "2026-12-24T00:01:48Z",
       "stale": false
     },
     "parliament": {
       "light": "green",
       "status_label": "In Session",
       "detail": "Normal Commons parliamentary business",
-      "fetched_utc": "2026-12-23T20:01:28Z",
+      "fetched_utc": "2026-12-24T00:01:49Z",
       "stale": false
     }
   },
   "statutory": {
     "statutory_deadline": "2029-08-15",
-    "days_until_statutory_limit": 966,
+    "days_until_statutory_limit": 965,
     "windows": [
       {
         "label": "May 2027 Local Election Day",
         "polling_date": "2027-05-06",
         "dissolution_cutoff": "2027-03-31",
-        "days_to_cutoff": 98,
+        "days_to_cutoff": 97,
         "status": "OPEN"
       },
       {
         "label": "June 2027 Spring Snap Window",
         "polling_date": "2027-06-24",
         "dissolution_cutoff": "2027-05-19",
-        "days_to_cutoff": 147,
+        "days_to_cutoff": 146,
         "status": "OPEN"
       },
       {
         "label": "Statutory Legal Deadline",
         "polling_date": "2029-08-15",
         "dissolution_cutoff": "2029-07-11",
-        "days_to_cutoff": 931,
+        "days_to_cutoff": 930,
         "status": "OPEN"
       }
     ]
