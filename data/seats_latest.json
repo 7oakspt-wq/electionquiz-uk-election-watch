@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-26T20:57:13Z",
+  "updated_utc": "2026-12-27T00:01:39Z",
   "polls": {
     "source": "Wikipedia Opinion Polling (CC BY-SA 4.0)",
-    "fetched_utc": "2026-12-26T20:57:13Z",
+    "fetched_utc": "2026-12-27T00:01:39Z",
     "stale": false,
     "error": null,
     "window_days": 30,
-    "pollster_count": 12,
+    "pollster_count": 11,
     "latest_poll_date": "2026-12-23",
     "pollsters": [
       {
@@ -53,21 +53,17 @@
       {
         "name": "Deltapoll",
         "date": "2026-11-30"
-      },
-      {
-        "name": "BMG Research",
-        "date": "2026-11-26"
       }
     ],
     "gb_shares": {
-      "lab": 29.6,
-      "con": 21.8,
-      "ref": 20.8,
-      "ld": 9.2,
+      "lab": 29.4,
+      "con": 21.7,
+      "ref": 20.9,
+      "ld": 9.3,
       "grn": 9.7,
       "snp": 2.7,
       "pc": 1.0,
-      "oth": 5.2
+      "oth": 5.3
     },
     "snp_source": "subnational_scotland",
     "pc_source": "subnational_wales"
@@ -106,14 +102,14 @@
   },
   "target_by_country": {
     "england": {
-      "lab": 30.9663,
-      "con": 23.0955,
-      "ref": 21.0173,
-      "ld": 9.538,
+      "lab": 30.7357,
+      "con": 22.9802,
+      "ref": 21.1326,
+      "ld": 9.6533,
       "grn": 10.1104,
       "snp": 0.0,
       "pc": 0.0,
-      "oth": 5.2725
+      "oth": 5.3878
     },
     "scotland": {
       "lab": 21.0843,
@@ -145,9 +141,9 @@
     "fptp_leader_seats": 351,
     "fptp_gb": {
       "lab": 351,
-      "con": 129,
+      "con": 128,
       "ref": 32,
-      "ld": 59,
+      "ld": 60,
       "grn": 4,
       "snp": 45,
       "pc": 6,
@@ -156,19 +152,19 @@
       "oth": 0
     },
     "pr_0_gb": {
-      "lab": 203,
-      "con": 145,
-      "ref": 138,
-      "ld": 58,
+      "lab": 202,
+      "con": 143,
+      "ref": 140,
+      "ld": 59,
       "grn": 61,
       "snp": 20,
       "pc": 7
     },
     "pr_5_gb": {
-      "lab": 204,
-      "con": 146,
-      "ref": 139,
-      "ld": 55,
+      "lab": 202,
+      "con": 144,
+      "ref": 142,
+      "ld": 56,
       "grn": 61,
       "snp": 20,
       "pc": 7
