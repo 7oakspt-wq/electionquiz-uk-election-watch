@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-27T21:28:45Z",
+  "updated_utc": "2026-12-28T00:01:31Z",
   "polls": {
     "parties": {
       "labour": 29.4,
@@ -61,7 +61,7 @@
       }
     ],
     "source": "ElectaMeter Public API",
-    "fetched_utc": "2026-12-27T21:28:45Z",
+    "fetched_utc": "2026-12-28T00:01:30Z",
     "stale": false,
     "error": null
   },
@@ -89,7 +89,7 @@
         "pct": 1.9
       }
     },
-    "fetched_utc": "2026-12-27T21:28:45Z",
+    "fetched_utc": "2026-12-28T00:01:31Z",
     "stale": false,
     "error": null
   },
@@ -102,14 +102,14 @@
     "contract_id": "KXNEXTUKPRIMEMIN-35JAN01",
     "close_date": "2035-01-08",
     "top_candidates": [],
-    "fetched_utc": "2026-12-27T21:28:45Z",
+    "fetched_utc": "2026-12-28T00:01:31Z",
     "stale": false,
     "error": null
   },
   "shifts": {
     "deltas_ready": true,
-    "days_logged": 19,
-    "baseline_date": "2026-12-20",
+    "days_logged": 20,
+    "baseline_date": "2026-12-21",
     "polls_7d": {
       "labour": 0.0,
       "conservative": -0.2,
@@ -118,9 +118,9 @@
       "green": 0.0
     },
     "odds_7d": {
-      "labour": -2.0,
-      "conservative": -0.5,
-      "reform": -2.5,
+      "labour": -1.5,
+      "conservative": 0.0,
+      "reform": -2.0,
       "libdem": 0.0,
       "green": -0.1
     }
