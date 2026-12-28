@@ -191,9 +191,9 @@
     "date": "2026-12-28",
     "tier_num": 1,
     "tier_code": "LOW",
-    "market_prob_pct": 24.0,
+    "market_prob_pct": 24.2,
     "labour_avg": 27.4,
     "labour_floor": 26.0,
-    "press_ratio": 0.21
+    "press_ratio": 0.29
   }
 ]
