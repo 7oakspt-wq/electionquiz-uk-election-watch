@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "updated_utc": "2026-12-29T20:01:15Z",
+  "updated_utc": "2026-12-29T22:43:57Z",
   "master": {
     "code": "LOW",
     "label": "LOW",
@@ -10,14 +10,14 @@
     "active_indicators": 0
   },
   "shifts": {
-    "market_delta_7d": 2.0,
+    "market_delta_7d": 2.2,
     "tier_delta_7d": 0,
     "divergence_alert": false
   },
   "pillars": {
     "markets": {
       "light": "green",
-      "blended_prob_pct": 23.8,
+      "blended_prob_pct": 24.0,
       "polymarket": {
         "source": "Polymarket",
         "title": "Will the next UK election be called by June 30, 2027?",
@@ -33,16 +33,16 @@
         "title": "Will the UK announce a snap election before Jul 1, 2027?",
         "end_date": "2027-06-30",
         "days_out": 183,
-        "prob_pct": 22.0,
+        "prob_pct": 22.5,
         "volume_contracts": 0.0
       },
       "kalshi_years": {
-        "2029": 60.5,
-        "2028": 36.0,
-        "2027": 33.0,
+        "2029": 49.0,
+        "2028": 29.0,
+        "2027": 24.0,
         "2026": 2.0
       },
-      "fetched_utc": "2026-12-29T20:01:16Z",
+      "fetched_utc": "2026-12-29T22:43:59Z",
       "stale": false
     },
     "polls": {
@@ -58,7 +58,7 @@
       "poll_count": 6,
       "latest_poll_date": "2026-12-23",
       "source": "Wikimedia Commons (CC BY-SA 4.0)",
-      "fetched_utc": "2026-12-29T20:01:17Z",
+      "fetched_utc": "2026-12-29T22:43:59Z",
       "stale": false
     },
     "press": {
@@ -68,14 +68,14 @@
       "articles_30d": 61,
       "source": "Google News UK RSS",
       "capped_at_amber": true,
-      "fetched_utc": "2026-12-29T20:01:34Z",
+      "fetched_utc": "2026-12-29T22:44:10Z",
       "stale": false
     },
     "parliament": {
       "light": "green",
       "status_label": "In Session",
       "detail": "Normal Commons parliamentary business",
-      "fetched_utc": "2026-12-29T20:01:35Z",
+      "fetched_utc": "2026-12-29T22:44:10Z",
       "stale": false
     }
   },
