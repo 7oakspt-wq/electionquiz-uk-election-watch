@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-30T08:01:34Z",
+  "updated_utc": "2026-12-30T12:01:39Z",
   "polls": {
     "source": "Wikipedia Opinion Polling (CC BY-SA 4.0)",
-    "fetched_utc": "2026-12-30T08:01:34Z",
+    "fetched_utc": "2026-12-30T12:01:39Z",
     "stale": false,
     "error": null,
     "window_days": 30,
@@ -72,17 +72,17 @@
     "scotland": {
       "active": true,
       "avgs": {
-        "lab": 22.2,
-        "con": 12.6,
-        "ref": 16.4,
-        "ld": 6.6,
-        "grn": 6.0,
-        "snp": 31.8,
-        "oth": 4.2
+        "lab": 21.8,
+        "con": 12.5,
+        "ref": 16.8,
+        "ld": 6.7,
+        "grn": 6.2,
+        "snp": 31.5,
+        "oth": 4.3
       },
-      "pollster_count": 5,
+      "pollster_count": 6,
       "window_days": 90,
-      "latest_poll_date": "2026-12-11"
+      "latest_poll_date": "2026-12-17"
     },
     "wales": {
       "active": true,
@@ -102,24 +102,24 @@
   },
   "target_by_country": {
     "england": {
-      "lab": 30.6194,
-      "con": 22.952,
-      "ref": 21.0753,
-      "ld": 9.7241,
-      "grn": 10.191,
+      "lab": 30.6684,
+      "con": 22.9688,
+      "ref": 21.0418,
+      "ld": 9.717,
+      "grn": 10.1741,
       "snp": 0.0,
       "pc": 0.0,
-      "oth": 5.4383
+      "oth": 5.4299
     },
     "scotland": {
-      "lab": 22.2445,
-      "con": 12.6253,
-      "ref": 16.4329,
-      "ld": 6.6132,
-      "grn": 6.012,
-      "snp": 31.8637,
+      "lab": 21.8437,
+      "con": 12.5251,
+      "ref": 16.8337,
+      "ld": 6.7134,
+      "grn": 6.2124,
+      "snp": 31.5631,
       "pc": 0.0,
-      "oth": 4.2084
+      "oth": 4.3086
     },
     "wales": {
       "lab": 19.5631,
@@ -138,35 +138,35 @@
     "majority_division": 320,
     "ni_total": 18,
     "fptp_leader": "lab",
-    "fptp_leader_seats": 352,
+    "fptp_leader_seats": 351,
     "fptp_gb": {
-      "lab": 352,
+      "lab": 351,
       "con": 129,
       "ref": 32,
       "ld": 60,
       "grn": 4,
-      "snp": 43,
+      "snp": 44,
       "pc": 6,
       "ind": 5,
       "spk": 1,
       "oth": 0
     },
     "pr_0_gb": {
-      "lab": 202,
+      "lab": 201,
       "con": 143,
       "ref": 141,
       "ld": 60,
       "grn": 60,
-      "snp": 19,
+      "snp": 20,
       "pc": 7
     },
     "pr_5_gb": {
-      "lab": 202,
+      "lab": 201,
       "con": 144,
       "ref": 143,
       "ld": 57,
       "grn": 60,
-      "snp": 19,
+      "snp": 20,
       "pc": 7
     }
   }
