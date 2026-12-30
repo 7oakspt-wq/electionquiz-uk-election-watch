@@ -207,11 +207,11 @@
   },
   {
     "date": "2026-12-30",
-    "tier_num": 1,
-    "tier_code": "LOW",
+    "tier_num": 2,
+    "tier_code": "MURMURS",
     "market_prob_pct": 24.2,
     "labour_avg": 27.8,
     "labour_floor": 27.0,
-    "press_ratio": 1.25
+    "press_ratio": 1.28
   }
 ]
