@@ -1,23 +1,23 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-31T12:01:37Z",
+  "updated_utc": "2026-12-31T16:01:28Z",
   "polls": {
     "parties": {
       "labour": 29.0,
       "conservative": 21.7,
-      "reform": 20.8,
-      "libdem": 9.4,
+      "reform": 20.5,
+      "libdem": 9.5,
       "green": 9.9
     },
-    "other_pct": 9.2,
-    "five_party_sum_pct": 90.8,
+    "other_pct": 9.4,
+    "five_party_sum_pct": 90.6,
     "pollster_count": 10,
     "window_days": 30,
-    "latest_poll_date": "2026-12-23",
+    "latest_poll_date": "2026-12-30",
     "pollsters": [
       {
         "name": "Find Out Now",
-        "date": "2026-12-23"
+        "date": "2026-12-30"
       },
       {
         "name": "Survation",
@@ -57,7 +57,7 @@
       }
     ],
     "source": "ElectaMeter Public API",
-    "fetched_utc": "2026-12-31T12:01:36Z",
+    "fetched_utc": "2026-12-31T16:01:27Z",
     "stale": false,
     "error": null
   },
@@ -76,7 +76,7 @@
     "other_pct": 13.0,
     "raw_sum_pct": 89.55,
     "normalized": false,
-    "total_volume_contracts": 279413,
+    "total_volume_contracts": 279420,
     "other_notable": {
       "restore_britain": {
         "ticker": "KXUKPARTY-29-REST",
@@ -85,7 +85,7 @@
         "pct": 1.9
       }
     },
-    "fetched_utc": "2026-12-31T12:01:36Z",
+    "fetched_utc": "2026-12-31T16:01:27Z",
     "stale": false,
     "error": null
   },
@@ -93,12 +93,12 @@
     "status": "monitoring",
     "unlocked": false,
     "threshold_usd": 20000,
-    "current_volume_usd": 3498.42,
+    "current_volume_usd": 3499.57,
     "monitored_source": "Kalshi",
     "contract_id": "KXNEXTUKPRIMEMIN-35JAN01",
     "close_date": "2035-01-08",
     "top_candidates": [],
-    "fetched_utc": "2026-12-31T12:01:37Z",
+    "fetched_utc": "2026-12-31T16:01:28Z",
     "stale": false,
     "error": null
   },
@@ -109,8 +109,8 @@
     "polls_7d": {
       "labour": -0.4,
       "conservative": 0.0,
-      "reform": -0.1,
-      "libdem": 0.1,
+      "reform": -0.4,
+      "libdem": 0.2,
       "green": 0.2
     },
     "odds_7d": {
