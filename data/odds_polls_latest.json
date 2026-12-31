@@ -1,17 +1,17 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-30T22:48:15Z",
+  "updated_utc": "2026-12-31T00:01:37Z",
   "polls": {
     "parties": {
-      "labour": 29.4,
+      "labour": 29.0,
       "conservative": 21.7,
-      "reform": 20.9,
-      "libdem": 9.3,
-      "green": 9.7
+      "reform": 20.8,
+      "libdem": 9.4,
+      "green": 9.9
     },
-    "other_pct": 9.0,
-    "five_party_sum_pct": 91.0,
-    "pollster_count": 11,
+    "other_pct": 9.2,
+    "five_party_sum_pct": 90.8,
+    "pollster_count": 10,
     "window_days": 30,
     "latest_poll_date": "2026-12-23",
     "pollsters": [
@@ -54,14 +54,10 @@
       {
         "name": "Prolific",
         "date": "2026-12-02"
-      },
-      {
-        "name": "Deltapoll",
-        "date": "2026-11-30"
       }
     ],
     "source": "ElectaMeter Public API",
-    "fetched_utc": "2026-12-30T22:48:14Z",
+    "fetched_utc": "2026-12-31T00:01:37Z",
     "stale": false,
     "error": null
   },
@@ -89,7 +85,7 @@
         "pct": 1.9
       }
     },
-    "fetched_utc": "2026-12-30T22:48:14Z",
+    "fetched_utc": "2026-12-31T00:01:37Z",
     "stale": false,
     "error": null
   },
@@ -102,20 +98,20 @@
     "contract_id": "KXNEXTUKPRIMEMIN-35JAN01",
     "close_date": "2035-01-08",
     "top_candidates": [],
-    "fetched_utc": "2026-12-30T22:48:15Z",
+    "fetched_utc": "2026-12-31T00:01:37Z",
     "stale": false,
     "error": null
   },
   "shifts": {
     "deltas_ready": true,
-    "days_logged": 22,
-    "baseline_date": "2026-12-23",
+    "days_logged": 23,
+    "baseline_date": "2026-12-24",
     "polls_7d": {
-      "labour": 0.0,
-      "conservative": -0.2,
-      "reform": 0.3,
-      "libdem": 0.0,
-      "green": 0.0
+      "labour": -0.4,
+      "conservative": 0.0,
+      "reform": -0.1,
+      "libdem": 0.1,
+      "green": 0.2
     },
     "odds_7d": {
       "labour": -1.0,
