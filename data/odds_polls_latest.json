@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2027-01-01T00:01:29Z",
+  "updated_utc": "2027-01-01T04:01:35Z",
   "polls": {
     "parties": {
       "labour": 29.0,
@@ -57,7 +57,7 @@
       }
     ],
     "source": "ElectaMeter Public API",
-    "fetched_utc": "2027-01-01T00:01:28Z",
+    "fetched_utc": "2027-01-01T04:01:34Z",
     "stale": false,
     "error": null
   },
@@ -74,7 +74,7 @@
       "green": 1.2
     },
     "other_pct": 13.5,
-    "raw_sum_pct": 89.05,
+    "raw_sum_pct": 89.2,
     "normalized": false,
     "total_volume_contracts": 279420,
     "other_notable": {
@@ -85,7 +85,7 @@
         "pct": 1.9
       }
     },
-    "fetched_utc": "2027-01-01T00:01:28Z",
+    "fetched_utc": "2027-01-01T04:01:35Z",
     "stale": false,
     "error": null
   },
@@ -98,7 +98,7 @@
     "contract_id": "KXNEXTUKPRIMEMIN-35JAN01",
     "close_date": "2035-01-08",
     "top_candidates": [],
-    "fetched_utc": "2027-01-01T00:01:29Z",
+    "fetched_utc": "2027-01-01T04:01:35Z",
     "stale": false,
     "error": null
   },
