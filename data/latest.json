@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "updated_utc": "2027-01-01T04:01:15Z",
+  "updated_utc": "2027-01-01T08:01:21Z",
   "master": {
     "code": "LOW",
     "label": "LOW",
@@ -10,22 +10,22 @@
     "active_indicators": 0
   },
   "shifts": {
-    "market_delta_7d": 0.7,
+    "market_delta_7d": -2.3,
     "tier_delta_7d": 0,
     "divergence_alert": false
   },
   "pillars": {
     "markets": {
       "light": "green",
-      "blended_prob_pct": 24.5,
+      "blended_prob_pct": 21.5,
       "polymarket": {
         "source": "Polymarket",
         "title": "Will the next UK election be called by June 30, 2027?",
         "slug": "uk-election-called-by",
         "end_date": "2027-07-01",
         "days_out": 181,
-        "prob_pct": 27.0,
-        "volume_usd": 14089.0
+        "prob_pct": 20.5,
+        "volume_usd": 14633.0
       },
       "kalshi_snap": {
         "source": "Kalshi",
@@ -33,16 +33,15 @@
         "title": "Will the UK announce a snap election before Jul 1, 2027?",
         "end_date": "2027-06-30",
         "days_out": 180,
-        "prob_pct": 22.0,
+        "prob_pct": 22.5,
         "volume_contracts": 0.0
       },
       "kalshi_years": {
-        "2029": 48.5,
-        "2028": 28.5,
-        "2027": 22.5,
-        "2026": 2.0
+        "2029": 49.0,
+        "2028": 29.0,
+        "2027": 23.0
       },
-      "fetched_utc": "2027-01-01T04:01:16Z",
+      "fetched_utc": "2027-01-01T08:01:23Z",
       "stale": false
     },
     "polls": {
@@ -58,24 +57,24 @@
       "poll_count": 6,
       "latest_poll_date": "2026-12-23",
       "source": "Wikimedia Commons (CC BY-SA 4.0)",
-      "fetched_utc": "2027-01-01T04:01:16Z",
+      "fetched_utc": "2027-01-01T08:01:23Z",
       "stale": false
     },
     "press": {
       "light": "green",
-      "ratio_7d_vs_30d": 1.12,
+      "ratio_7d_vs_30d": 1.14,
       "articles_7d": 17,
-      "articles_30d": 65,
+      "articles_30d": 64,
       "source": "Google News UK RSS",
       "capped_at_amber": true,
-      "fetched_utc": "2027-01-01T04:01:34Z",
+      "fetched_utc": "2027-01-01T08:01:40Z",
       "stale": false
     },
     "parliament": {
       "light": "green",
       "status_label": "In Session",
       "detail": "Normal Commons parliamentary business",
-      "fetched_utc": "2027-01-01T04:01:34Z",
+      "fetched_utc": "2027-01-01T08:01:41Z",
       "stale": false
     }
   },
