@@ -234,11 +234,11 @@
   },
   {
     "date": "2027-01-02",
-    "tier_num": 1,
-    "tier_code": "LOW",
-    "market_prob_pct": 22.2,
+    "tier_num": 2,
+    "tier_code": "MURMURS",
+    "market_prob_pct": 18.5,
     "labour_avg": 27.5,
     "labour_floor": 26.0,
-    "press_ratio": 1.0
+    "press_ratio": 2.86
   }
 ]

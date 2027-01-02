@@ -1,23 +1,23 @@
 {
   "schema_version": "1.2",
-  "updated_utc": "2027-01-02T08:01:17Z",
+  "updated_utc": "2027-01-02T12:01:06Z",
   "master": {
-    "code": "LOW",
-    "label": "LOW",
-    "colour": "green",
-    "summary": "All four automated indicators sit within routine mid-term baselines.",
-    "tier_num": 1,
-    "active_indicators": 0
+    "code": "MURMURS",
+    "label": "MURMURS",
+    "colour": "amber",
+    "summary": "Early Westminster chatter or isolated movement detected, without broad confirmation.",
+    "tier_num": 2,
+    "active_indicators": 1
   },
   "shifts": {
-    "market_delta_7d": -1.8,
-    "tier_delta_7d": 0,
+    "market_delta_7d": -5.5,
+    "tier_delta_7d": 1,
     "divergence_alert": false
   },
   "pillars": {
     "markets": {
       "light": "green",
-      "blended_prob_pct": 22.2,
+      "blended_prob_pct": 18.5,
       "polymarket": {
         "source": "Polymarket",
         "title": "Will the next UK election be called by June 30, 2027?",
@@ -33,15 +33,15 @@
         "title": "Will the UK announce a snap election before Jul 1, 2027?",
         "end_date": "2027-06-30",
         "days_out": 179,
-        "prob_pct": 22.5,
-        "volume_contracts": 0.0
+        "prob_pct": 15.0,
+        "volume_contracts": 200.0
       },
       "kalshi_years": {
         "2029": 48.5,
         "2028": 28.5,
-        "2027": 24.0
+        "2027": 24.5
       },
-      "fetched_utc": "2027-01-02T08:01:18Z",
+      "fetched_utc": "2027-01-02T12:01:08Z",
       "stale": false
     },
     "polls": {
@@ -57,24 +57,24 @@
       "poll_count": 6,
       "latest_poll_date": "2026-12-23",
       "source": "Wikimedia Commons (CC BY-SA 4.0)",
-      "fetched_utc": "2027-01-02T08:01:18Z",
+      "fetched_utc": "2027-01-02T12:01:08Z",
       "stale": false
     },
     "press": {
-      "light": "green",
-      "ratio_7d_vs_30d": 1.0,
-      "articles_7d": 15,
-      "articles_30d": 64,
-      "source": "Google News UK RSS",
+      "light": "amber",
+      "ratio_7d_vs_30d": 2.86,
+      "articles_7d": 10,
+      "articles_30d": 10,
+      "source": "GDELT DOC 2.0 (UK Press)",
       "capped_at_amber": true,
-      "fetched_utc": "2027-01-02T08:01:38Z",
+      "fetched_utc": "2027-01-02T12:01:27Z",
       "stale": false
     },
     "parliament": {
       "light": "green",
       "status_label": "In Session",
       "detail": "Normal Commons parliamentary business",
-      "fetched_utc": "2027-01-02T08:01:38Z",
+      "fetched_utc": "2027-01-02T12:01:27Z",
       "stale": false
     }
   },
