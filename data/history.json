@@ -231,5 +231,14 @@
     "labour_avg": 27.5,
     "labour_floor": 26.0,
     "press_ratio": 1.0
+  },
+  {
+    "date": "2027-01-02",
+    "tier_num": 1,
+    "tier_code": "LOW",
+    "market_prob_pct": 22.2,
+    "labour_avg": 27.5,
+    "labour_floor": 26.0,
+    "press_ratio": 0.94
   }
 ]

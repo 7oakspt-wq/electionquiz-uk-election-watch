@@ -406,5 +406,22 @@
       "libdem": 0.8,
       "green": 1.2
     }
+  },
+  {
+    "date": "2027-01-02",
+    "polls": {
+      "labour": 29.1,
+      "conservative": 21.9,
+      "reform": 20.6,
+      "libdem": 9.4,
+      "green": 9.9
+    },
+    "odds": {
+      "labour": 34.5,
+      "conservative": 26.0,
+      "reform": 26.0,
+      "libdem": 0.9,
+      "green": 1.2
+    }
   }
 ]
